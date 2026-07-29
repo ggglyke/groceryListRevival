@@ -1,5 +1,6 @@
 import React from "react";
 import Dropdown from "react-bootstrap/Dropdown";
+import { FaPlus } from "react-icons/fa";
 
 import useLists from "./useLists";
 import ListItem from "./ListItem";
@@ -17,7 +18,7 @@ export default function Lists({ userId }) {
   const createDropdown = (
     <Dropdown>
       <Dropdown.Toggle variant="primary" id="dropdown-basic">
-        Créer une liste
+        <FaPlus /> Créer une liste
       </Dropdown.Toggle>
 
       <Dropdown.Menu>
@@ -55,6 +56,7 @@ export default function Lists({ userId }) {
           title="Mes listes"
           headerActions={createDropdown}
           error={error}
+          bare
         >
           <div className="lists-cards">
             {lists.map((list) => (

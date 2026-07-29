@@ -1,5 +1,6 @@
 import React from "react";
 import Dropdown from "react-bootstrap/Dropdown";
+import { FaPlus } from "react-icons/fa";
 
 import EmptyState from "../ui/EmptyState";
 import TooltipComponent from "../reusable/tooltip.component";
@@ -15,7 +16,7 @@ export default function EmptyLists({ createList }) {
           <p>Et si on commençait par...</p>
           <Dropdown>
             <Dropdown.Toggle variant="primary" id="dropdown-basic">
-              Créer une liste
+              <FaPlus /> Créer une liste
             </Dropdown.Toggle>
 
             <Dropdown.Menu>

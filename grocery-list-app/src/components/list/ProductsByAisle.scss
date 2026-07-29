@@ -1,7 +1,11 @@
-/* LIST TABS - Styling for tabs in List component */
+/* LIST TABS - onglets Panier / Suggestions en segmented control */
 .list-tabs {
   ul.nav-tabs {
     border: none !important;
+    background: var(--cream-soft, #faf6ea);
+    padding: 5px;
+    border-radius: 14px;
+    gap: 6px;
   }
 
   li {
@@ -11,11 +15,14 @@
   button {
     width: 100% !important;
     border: none !important;
-    color: #000 !important;
+    border-radius: 10px !important;
+    color: var(--ink-soft, #4e6350) !important;
+    font-weight: 700;
 
     &.active {
-      border-bottom: 4px solid #0d6efd !important;
-      color: #0d6efd !important;
+      background: #fff !important;
+      color: var(--hunter-green, #386641) !important;
+      box-shadow: 0 1px 2px rgba(36, 53, 40, .06);
     }
   }
 
@@ -27,9 +34,10 @@
 .suggestion-item {
   transition: background-color 0.2s ease;
   cursor: pointer;
+  border-radius: 12px;
 
   &:hover {
-    background-color: rgba(13, 110, 253, 0.05);
+    background-color: rgba(106, 153, 78, 0.07);
   }
 }
 
@@ -41,19 +49,18 @@
   white-space: nowrap;
 }
 
+/* Lien produit : discret, en ligne sous le nom (icône + domaine) */
 .product-link {
   display: inline-flex;
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  background-color: #e7f1ff;
-  color: #0a3d91;
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
+  color: var(--sage-green, #6a994e);
+  font-weight: 600;
   text-decoration: none;
 
   &:hover {
-    color: #0a3d91;
-    background-color: #d6e6ff;
+    color: var(--hunter-green, #386641);
+    text-decoration: underline;
   }
 }

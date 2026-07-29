@@ -70,10 +70,10 @@ export default function ListHeader({
           </div>
         </Form>
       ) : (
-        <div className="d-flex justify-content-between align-items-center mb-4">
+        <div className="list-hero">
           <div>
             <h1 className="mb-0">{list?.title}</h1>
-            <span className="text-small text-muted">
+            <span className="list-hero__sub">
               {hasAisles ? "Liste de courses" : "Liste simple"}
             </span>
           </div>

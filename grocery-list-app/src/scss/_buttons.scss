@@ -8,6 +8,11 @@
   border-color: transparent;
   box-shadow: var(--shadow-btn);
   font-weight: 600;
+  color: #fff !important; // Bootstrap choisit sinon un texte noir sur le vert
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 
   &:hover,
   &:focus,
@@ -15,7 +20,14 @@
   &:not(:disabled):not(.disabled):active {
     background-image: linear-gradient(120deg, #5f8a48, var(--hunter-green));
     border-color: transparent;
+    color: #fff !important;
   }
+}
+
+// Icône "+" alignée dans les boutons
+.btn-primary svg,
+.btn-success svg {
+  flex-shrink: 0;
 }
 
 // Bouton "danger" en outline discret (actions destructives)

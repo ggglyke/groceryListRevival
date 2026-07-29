@@ -424,3 +424,6 @@
     background-color: rgba($primary, 0.05);
   }
 }
+
+// 5. Liste ouverte (en dernier pour surcharger les règles produits ci-dessus)
+@import "list-view";

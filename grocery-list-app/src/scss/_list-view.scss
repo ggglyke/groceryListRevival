@@ -1,0 +1,131 @@
+// =============================================================
+//  Liste ouverte — en-tête, produits par rayon, coches, onglets
+//  Importé en DERNIER dans main.scss pour surcharger les règles
+//  bleues existantes (.list-group .product ...).
+// =============================================================
+
+// --- En-tête (hero) ---
+.list-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(135deg, #eef6e2, var(--vanilla-cream));
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+
+  .list-hero__sub {
+    font-size: .8rem;
+    color: var(--hunter-green);
+    font-weight: 600;
+  }
+
+  // Bouton roue crantée
+  .dropdown-toggle.btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    border-radius: 12px;
+
+    &::after { display: none; } // retire le caret
+
+    &:hover,
+    &:focus {
+      background: var(--vanilla-cream);
+      color: var(--hunter-green);
+    }
+  }
+}
+
+// --- Titres de section (« À prendre », « Cochés ») ---
+.list-section-title {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+  margin: 6px 2px 8px;
+}
+
+// --- Titre de rayon ---
+.list-group .rayonTitle {
+  background: transparent !important;
+  border: none !important;
+  color: var(--sage-green) !important;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 14px 2px 6px !important;
+}
+
+// --- Item produit ---
+.list-group .list-group-item.product {
+  align-items: flex-start !important;
+  border: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0;
+
+  // Case à cocher : carré arrondi vert
+  .check-area .tick {
+    width: 23px;
+    height: 23px;
+    border-radius: 8px;
+    border: 2px solid #d3ddc2;
+  }
+
+  .check-area:hover .tick::after {
+    color: var(--sage-green) !important;
+  }
+
+  &.checked {
+    background-color: transparent !important;
+    opacity: 1 !important;
+
+    .product-title { color: var(--ink-faint); }
+
+    .check-area .tick {
+      background-color: var(--sage-green) !important;
+      border-color: var(--sage-green) !important;
+
+      &::after { color: #fff !important; }
+    }
+
+    .check-area:hover .tick {
+      background-color: var(--sage-green) !important;
+
+      &::after { color: #fff !important; }
+    }
+  }
+
+  // Actions crayon / croix : au survol sur desktop
+  .icon-container {
+    opacity: 0 !important;
+    color: var(--ink-faint);
+    transition: opacity .14s;
+  }
+
+  &:hover .icon-container {
+    opacity: .75 !important;
+  }
+}
+
+// Sur tactile (pas de survol), toujours visibles
+@media (hover: none) {
+  .list-group .list-group-item.product .icon-container {
+    opacity: .6 !important;
+  }
+}
