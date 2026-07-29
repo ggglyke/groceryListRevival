@@ -1,5 +1,6 @@
 import React from "react";
-import { Form } from "react-bootstrap";
+import { Form, InputGroup } from "react-bootstrap";
+import { FaSearch } from "react-icons/fa";
 
 import useProducts from "./useProducts";
 import ProductForm from "./ProductForm";
@@ -33,7 +34,13 @@ export default function Products({ userId }) {
   return (
     <PageLayout
       breadcrumbs={[{ label: "Produits", path: "/products" }]}
-      title="Gérer vos produits"
+      title="Produits"
+      headerActions={
+        <span className="page-count">
+          {products?.length || 0}{" "}
+          {(products?.length || 0) > 1 ? "produits" : "produit"}
+        </span>
+      }
       error={error}
     >
       {/* Formulaire de création toujours visible */}
@@ -45,17 +52,17 @@ export default function Products({ userId }) {
       ) : (
         <>
           {/* Barre de recherche toujours visible si des produits existent */}
-          <h5 className="mt-4">Tous vos produits ({products.length})</h5>
-          <Form className="my-3">
-            <Form.Group controlId="searchProduct">
-              <Form.Label className="fw-bold">Cherche un produit :</Form.Label>
-              <Form.Control
-                type="text"
-                onChange={(e) => filterProducts(e.target.value)}
-                placeholder="Ex : chocolat"
-              />
-            </Form.Group>
-          </Form>
+          <InputGroup className="product-search my-3">
+            <InputGroup.Text>
+              <FaSearch />
+            </InputGroup.Text>
+            <Form.Control
+              type="text"
+              onChange={(e) => filterProducts(e.target.value)}
+              placeholder="Rechercher un produit"
+              aria-label="Rechercher un produit"
+            />
+          </InputGroup>
 
           {filteredProducts.length > 0 ? (
             <ProductList

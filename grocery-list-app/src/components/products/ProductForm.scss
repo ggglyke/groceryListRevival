@@ -1,33 +1,35 @@
-.product-form {
-  &__aisle-field {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s ease;
+.form-panel__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
 
-    &--visible {
-      max-height: 200px; // Suffisant pour contenir le label + select
-      opacity: 1;
-      transform: translateY(0);
-    }
+// Ligne : nom du produit + rayon + bouton
+.product-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+
+  &__name {
+    flex: 1;
+    min-width: 0;
   }
 
-  // Bouton submit responsive
-  &__submit-wrapper {
-    display: flex;
-    justify-content: center;
+  &__aisle {
+    max-width: 170px;
+  }
 
-    input[type="submit"] {
-      // Mobile: pleine largeur
-      @media (max-width: 767px) {
-        width: 100%;
-      }
+  .btn {
+    white-space: nowrap;
+  }
 
-      // Desktop: 50% centré
-      @media (min-width: 768px) {
-        width: 50%;
-      }
+  // Mobile : on empile
+  @media (max-width: 600px) {
+    flex-direction: column;
+
+    &__aisle {
+      max-width: none;
     }
   }
 }

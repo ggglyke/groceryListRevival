@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Form } from "react-bootstrap";
+import { Form, Button } from "react-bootstrap";
+import { FaPlus } from "react-icons/fa";
 import "./ProductForm.scss";
 
 export default function ProductForm({ aisles, createProduct }) {
@@ -7,7 +8,6 @@ export default function ProductForm({ aisles, createProduct }) {
     title: "",
     aisleId: "",
   });
-  const [showAisleField, setShowAisleField] = useState(false);
 
   // Trier les rayons par ordre alphabétique
   const sortedAisles = [...aisles].sort((a, b) =>
@@ -22,60 +22,43 @@ export default function ProductForm({ aisles, createProduct }) {
     const result = await createProduct(productData);
     if (result?.success) {
       setProductData({ title: "", aisleId: "" });
-      setShowAisleField(false); // Réinitialiser l'état d'affichage
     }
   };
 
-  const handleTitleFocus = () => {
-    setShowAisleField(true);
-  };
-
   return (
-    <Form onSubmit={handleSubmit} className="my-3 product-form">
-      <Form.Group controlId="newProductTitle" className="mb-3">
-        <Form.Label>Nom du nouveau produit :</Form.Label>
+    <div className="form-panel">
+      <h2 className="form-panel__title">Ajouter un produit</h2>
+      <Form onSubmit={handleSubmit} className="product-form-row">
         <Form.Control
           type="text"
-          placeholder="Ex : Lait"
+          placeholder="Nom du produit"
           value={productData.title}
           onChange={(e) =>
             setProductData({ ...productData, title: e.target.value })
           }
-          onFocus={handleTitleFocus}
           required
+          className="product-form-row__name"
         />
-      </Form.Group>
-
-      <Form.Group
-        controlId="newProductAisle"
-        className={`mb-3 product-form__aisle-field ${
-          showAisleField ? "product-form__aisle-field--visible" : ""
-        }`}
-      >
-        <Form.Label>Rayon :</Form.Label>
         <Form.Select
           value={productData.aisleId}
           onChange={(e) =>
             setProductData({ ...productData, aisleId: e.target.value })
           }
           required
+          aria-label="Rayon"
+          className="product-form-row__aisle"
         >
-          <option value="">Choisir un rayon</option>
+          <option value="">Rayon</option>
           {sortedAisles.map((aisle) => (
             <option key={aisle._id} value={aisle._id}>
               {aisle.title}
             </option>
           ))}
         </Form.Select>
-      </Form.Group>
-
-      <div className="product-form__submit-wrapper">
-        <input
-          className="btn btn-primary mt-2"
-          type="submit"
-          value="Ajouter le produit"
-        />
-      </div>
-    </Form>
+        <Button type="submit" variant="primary">
+          <FaPlus /> Ajouter
+        </Button>
+      </Form>
+    </div>
   );
 }

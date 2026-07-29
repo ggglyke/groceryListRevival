@@ -19,6 +19,51 @@
   color: var(--ink);
 }
 
+// Compteur discret à droite du titre de page
+.page-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+// Carte crème regroupant un formulaire d'ajout (produit, rayon…)
+.form-panel {
+  background: var(--cream-soft);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+// Champ de recherche avec icône (unifié, arrondi)
+.product-search {
+  .input-group-text {
+    background: #fff;
+    border-right: none;
+    color: var(--sage-green);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+  }
+
+  .form-control {
+    border-left: none;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+
+    &:focus {
+      box-shadow: none;
+      border-color: var(--line);
+    }
+  }
+
+  &:focus-within {
+    .input-group-text,
+    .form-control {
+      border-color: var(--sage-green);
+    }
+  }
+}
+
 // Bouton menu « … » (Dropdown.Toggle) des items de gestion
 .edit .dropdown-toggle.btn {
   border: 1px solid var(--line);
