@@ -162,7 +162,6 @@ export default function ProductsByAisle({
       {/* Produits non cochés par rayon - TOUJOURS VISIBLE EN HAUT */}
       {rayonsWithUncheckedProducts.length > 0 && (
         <div className="mb-4">
-          <div className="list-section-title">À prendre</div>
           <ul className="list-group">
             {rayonsWithUncheckedProducts.map((rayon) => (
               <React.Fragment key={rayon._id}>
@@ -212,7 +211,7 @@ export default function ProductsByAisle({
         {/* Tab 1 : Produits dans le panier */}
         <Tab
           eventKey="panier"
-          title="🛒 Produits dans le panier"
+          title="Produits dans le panier"
           className="list-tabs__tab"
         >
           <div className="mt-3">
@@ -245,7 +244,7 @@ export default function ProductsByAisle({
         {/* Tab 2 : Suggestions */}
         <Tab
           eventKey="suggestions"
-          title="💡 Suggestions"
+          title="Suggestions"
           className="list-tabs__tab"
         >
           <div className="mt-3">

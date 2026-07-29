@@ -410,52 +410,52 @@
   }
 }
 
-/* LIST TABS - Segmented control (Panier / Suggestions) */
-.list-tabs {
+/* LIST TABS - Segmented control (Panier / Suggestions)
+   react-bootstrap applique la classe `list-tabs` directement sur le <ul.nav>,
+   d'où les sélecteurs .list-tabs.nav / .list-tabs > .nav-item. */
+.list-tabs.nav,
+.list-tabs .nav {
   border: none !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  background: var(--cream-soft) !important;
+  padding: 5px !important;
+  border-radius: 14px !important;
+  gap: 6px !important;
+}
 
-  // Conteneur des onglets = piste crème
-  > .nav {
-    border: none !important;
-    display: flex !important;
-    background: var(--cream-soft) !important;
-    padding: 5px !important;
-    border-radius: 14px !important;
-    gap: 6px !important;
+.list-tabs .nav-item {
+  flex: 1 !important;
+  margin: 0 !important;
+}
 
-    > .nav-item {
-      flex: 1 !important;
-      margin: 0 !important;
+.list-tabs .nav-link {
+  width: 100% !important;
+  text-align: center !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: var(--ink-soft) !important;
+  font-weight: 700 !important;
+  padding: 0.6rem 1rem !important;
+  background-color: transparent !important;
+  transition: background-color 0.15s, color 0.15s;
 
-      > .nav-link {
-        width: 100% !important;
-        text-align: center !important;
-        border: none !important;
-        border-radius: 10px !important;
-        color: var(--ink-soft) !important;
-        font-weight: 700 !important;
-        padding: 0.6rem 1rem !important;
-        background-color: transparent !important;
-        transition: background-color 0.15s, color 0.15s;
-
-        &:hover {
-          color: var(--hunter-green) !important;
-          background-color: transparent !important;
-        }
-
-        // Onglet actif = pastille blanche
-        &.active {
-          color: var(--hunter-green) !important;
-          background-color: #fff !important;
-          box-shadow: 0 1px 2px rgba(36, 53, 40, .08) !important;
-        }
-      }
-    }
+  &:hover {
+    color: var(--hunter-green) !important;
+    background-color: transparent !important;
   }
 
-  > .tab-content {
-    border: none !important;
+  // Onglet actif = pastille blanche
+  &.active {
+    color: var(--hunter-green) !important;
+    background-color: #fff !important;
+    box-shadow: 0 1px 2px rgba(36, 53, 40, .08) !important;
   }
+}
+
+.list-tabs + .tab-content,
+.list-tabs ~ .tab-content {
+  border: none !important;
 }
 
 .suggestion-item {
