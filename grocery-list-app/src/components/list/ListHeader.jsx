@@ -9,7 +9,7 @@ export default function ListHeader({
   magasins,
   updateListTitle,
   changeMagasin,
-  changeListType,
+  onChangeListType,
   onDeleteCheckedProducts,
   onDeleteAllProducts,
   onDeleteList,
@@ -100,7 +100,7 @@ export default function ListHeader({
                 Renommer
               </Dropdown.Item>
 
-              <Dropdown.Item onClick={() => changeListType(!hasAisles)}>
+              <Dropdown.Item onClick={onChangeListType}>
                 {hasAisles
                   ? "Passer en liste simple"
                   : "Passer en liste de courses"}

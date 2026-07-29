@@ -805,6 +805,14 @@ export default function useList({ listId, userId }) {
           hasAisles,
         };
 
+        // Si on passe en liste de courses sans magasin assigné, utiliser le magasin par défaut
+        if (hasAisles && !list.magasin) {
+          const defaultMagasin = magasins.find((m) => m.default);
+          if (defaultMagasin) {
+            updatedList.magasin = defaultMagasin._id;
+          }
+        }
+
         // Optimistic update
         setList(updatedList);
 
@@ -813,6 +821,9 @@ export default function useList({ listId, userId }) {
           listId,
           prepareListForBackend(updatedList)
         );
+
+        // Refetch pour recalculer rayonList avec le magasin éventuellement assigné
+        await refetchList();
 
         toast.success("Type de liste changé", {
           position: "top-right",
@@ -826,7 +837,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, refetchList, prepareListForBackend]
+    [list, listId, magasins, refetchList, prepareListForBackend]
   );
 
   // Delete list

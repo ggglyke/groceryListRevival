@@ -36,6 +36,8 @@ export default function List({ userId }) {
   const [showDeleteCheckedModal, setShowDeleteCheckedModal] = useState(false);
   const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);
   const [showDeleteListModal, setShowDeleteListModal] = useState(false);
+  const [showChangeTypeModal, setShowChangeTypeModal] = useState(false);
+  const listHasAisles = list?.hasAisles !== false;
 
   // Track if we've already celebrated (to avoid multiple confetti on re-renders)
   const hasCelebratedRef = useRef(false);
@@ -142,7 +144,7 @@ export default function List({ userId }) {
         magasins={magasins}
         updateListTitle={updateListTitle}
         changeMagasin={changeMagasin}
-        changeListType={changeListType}
+        onChangeListType={() => setShowChangeTypeModal(true)}
         onDeleteCheckedProducts={() => setShowDeleteCheckedModal(true)}
         onDeleteAllProducts={() => setShowDeleteAllModal(true)}
         onDeleteList={() => setShowDeleteListModal(true)}
@@ -203,6 +205,42 @@ export default function List({ userId }) {
         onConfirm={() => {
           deleteAllProducts();
           setShowDeleteAllModal(false);
+        }}
+      />
+
+      <AlertModal
+        show={showChangeTypeModal}
+        title={
+          listHasAisles ? "Passer en liste simple" : "Passer en liste de courses"
+        }
+        message={
+          listHasAisles ? (
+            <>
+              Votre liste va redevenir une simple checklist, sans
+              regroupement par rayon.
+              <br />
+              <br />
+              Les liens et prix de vos produits redeviendront visibles et
+              modifiables.
+            </>
+          ) : (
+            <>
+              Votre liste va être organisée par rayon. Un magasin par défaut
+              sera automatiquement associé si aucun n'est déjà choisi — vous
+              pourrez le changer à tout moment depuis le sélecteur "Magasin".
+              <br />
+              <br />
+              Les liens et prix de vos produits resteront enregistrés mais ne
+              seront plus affichés dans ce mode.
+            </>
+          )
+        }
+        confirmButtonText="Confirmer"
+        variant="primary"
+        onClose={() => setShowChangeTypeModal(false)}
+        onConfirm={() => {
+          changeListType(!listHasAisles);
+          setShowChangeTypeModal(false);
         }}
       />
 
