@@ -255,13 +255,21 @@
 }
 
 .empty-state {
-  color: rgba(0, 0, 0, 0.3);
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 28px 16px;
   h1 {
-    font-weight: 600;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -.01em;
+  }
+  p {
+    color: var(--ink-soft);
   }
   svg {
-    fill: rgba(0, 0, 0, 0.1);
-    width: 150px;
+    fill: #cfe0c2; // vert doux
+    width: 120px;
   }
 }
 

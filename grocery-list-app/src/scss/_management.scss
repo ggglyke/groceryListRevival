@@ -19,6 +19,29 @@
   color: var(--ink);
 }
 
+// Table Admin
+.admin-table {
+  font-size: 0.85rem;
+  --bs-table-striped-bg: #f7faf3;
+  --bs-table-hover-bg: var(--vanilla-cream);
+
+  th {
+    color: var(--ink-soft);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    letter-spacing: .04em;
+    border-color: var(--line);
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--ink);
+    border-color: var(--line);
+    vertical-align: middle;
+  }
+}
+
 // Compteur discret à droite du titre de page
 .page-count {
   font-size: 0.82rem;

@@ -57,16 +57,27 @@
     padding: .4rem .7rem;
   }
 
-  // Menu utilisateur
-  .dropdown-toggle.btn {
-    border-color: rgba(255, 255, 255, .35);
+  // Avatar rond (menu utilisateur)
+  .app-navbar__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    line-height: 1;
+    background: rgba(255, 255, 255, .22);
     color: #fff;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: .9rem;
+    display: grid;
+    place-items: center;
+
+    &::after { display: none; } // pas de caret
 
     &:hover,
-    &:focus {
-      background: rgba(255, 255, 255, .14);
-      border-color: rgba(255, 255, 255, .5);
+    &:focus,
+    &.show {
+      background: rgba(255, 255, 255, .34);
     }
   }
 }

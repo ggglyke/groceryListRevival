@@ -54,7 +54,7 @@ export default function Admin() {
 
   return (
     <PageLayout breadcrumbs={[{ label: "Admin" }]} title="Administration">
-      <Table striped bordered hover responsive size="sm">
+      <Table striped hover responsive size="sm" className="admin-table">
         <thead>
           <tr>
             <th>Utilisateur</th>

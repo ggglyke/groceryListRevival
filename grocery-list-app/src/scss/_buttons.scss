@@ -40,4 +40,31 @@
   --bs-btn-border-color: #e6c6bf;
   --bs-btn-hover-bg: var(--danger);
   --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-hover-color: #fff;
+}
+
+// Boutons secondaires / outline alignés sur la palette
+.btn-secondary {
+  --bs-btn-bg: #eef2e9;
+  --bs-btn-border-color: #eef2e9;
+  --bs-btn-color: var(--ink);
+  --bs-btn-hover-bg: #e3ead9;
+  --bs-btn-hover-border-color: #e3ead9;
+  --bs-btn-hover-color: var(--ink);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--hunter-green);
+  --bs-btn-border-color: #cde0bf;
+  --bs-btn-hover-bg: var(--sage-green);
+  --bs-btn-hover-border-color: var(--sage-green);
+  --bs-btn-hover-color: #fff;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--ink-soft);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--vanilla-cream);
+  --bs-btn-hover-border-color: var(--line);
+  --bs-btn-hover-color: var(--hunter-green);
 }

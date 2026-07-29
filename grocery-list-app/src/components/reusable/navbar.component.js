@@ -6,7 +6,6 @@ import Navbar from "react-bootstrap/Navbar";
 import Badge from "react-bootstrap/Badge";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import Dropdown from "react-bootstrap/Dropdown";
-import DropdownButton from "react-bootstrap/DropdownButton";
 import { FaShoppingBasket } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 import useBackendStatus from "../../hooks/useBackendStatus";
@@ -83,20 +82,30 @@ export default function SiteNavbar() {
               {statusBadge.text}
             </Badge>
             {authenticated && user && (
-              <DropdownButton
-                variant="outline-secondary"
-                title={`Salut ${user.username || 'utilisateur'} !`}
-              >
-                <Dropdown.Item onClick={() => navigate("/account")}>
-                  Mon compte
-                </Dropdown.Item>
-                {user.isAdmin && (
-                  <Dropdown.Item onClick={() => navigate("/admin")}>
-                    Admin
+              <Dropdown align="end">
+                <Dropdown.Toggle
+                  bsPrefix="app-navbar__avatar"
+                  id="user-menu"
+                  aria-label={`Menu de ${user.username || "l'utilisateur"}`}
+                >
+                  {(user.username || "U").charAt(0).toUpperCase()}
+                </Dropdown.Toggle>
+                <Dropdown.Menu align="end">
+                  <Dropdown.Header>
+                    {user.username || "Utilisateur"}
+                  </Dropdown.Header>
+                  <Dropdown.Item onClick={() => navigate("/account")}>
+                    Mon compte
                   </Dropdown.Item>
-                )}
-                <Dropdown.Item onClick={logout}>Déconnexion</Dropdown.Item>
-              </DropdownButton>
+                  {user.isAdmin && (
+                    <Dropdown.Item onClick={() => navigate("/admin")}>
+                      Admin
+                    </Dropdown.Item>
+                  )}
+                  <Dropdown.Divider />
+                  <Dropdown.Item onClick={logout}>Déconnexion</Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
             )}
           </div>
         </Navbar.Collapse>
