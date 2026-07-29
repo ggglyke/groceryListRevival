@@ -4,7 +4,9 @@
 
 .btn-primary,
 .btn-success {
-  background-image: linear-gradient(120deg, var(--sage-green), var(--hunter-green));
+  // Dégradé assombri pour garantir le contraste AA du texte blanc (le sauge
+  // clair donnait 3.34:1). Reste un vert franc.
+  background-image: linear-gradient(120deg, #4f7d3c, var(--hunter-green));
   border: none;                 // évite le débordement du dégradé aux coins
   background-clip: padding-box;
   box-shadow: var(--shadow-btn);
@@ -20,7 +22,7 @@
   &:focus,
   &:active,
   &:not(:disabled):not(.disabled):active {
-    background-image: linear-gradient(120deg, #5f8a48, var(--hunter-green));
+    background-image: linear-gradient(120deg, #45702f, #2c5333);
     border-color: transparent;
     color: #fff !important;
   }

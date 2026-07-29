@@ -30,7 +30,7 @@ export default function PageLayout({
       <div className="row justify-content-center">
         <div className="col-sm-12 col-md-8 col-lg-6 mt-4">
           {/* Fil d'Ariane, aligné avec le contenu */}
-          <nav className="breadcrumbs" aria-label="Fil d'Ariane">
+          <nav className="breadcrumbs mb-3 px-2" aria-label="Fil d'Ariane">
             <Link to="/">Accueil</Link>
             {breadcrumbsArray.map((crumb, index) => (
               <React.Fragment key={index}>
