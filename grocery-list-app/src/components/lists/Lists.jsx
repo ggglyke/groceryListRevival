@@ -5,15 +5,15 @@ import { FaPlus } from "react-icons/fa";
 import useLists from "./useLists";
 import ListItem from "./ListItem";
 import EmptyLists from "./EmptyLists";
-import Loader from "../ui/Loader";
+import Skeleton from "../ui/Skeleton";
 import PageLayout from "../layout/PageLayout";
 import TooltipComponent from "../reusable/tooltip.component";
 
 export default function Lists({ userId }) {
   const { lists, isLoading, error, createList } = useLists({ userId });
 
-  if (!userId) return <Loader />;
-  if (isLoading) return <Loader />;
+  if (!userId) return <Skeleton variant="lists" />;
+  if (isLoading) return <Skeleton variant="lists" />;
 
   const createDropdown = (
     <Dropdown>

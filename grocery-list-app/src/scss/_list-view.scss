@@ -48,6 +48,41 @@
       color: var(--hunter-green);
     }
   }
+
+  // Mode édition / renommage : reste dans le bandeau, champ cohérent
+  &--editing {
+    display: block;
+  }
+
+  &__edit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  &__edit-input {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 13px;
+    width: 100%;
+
+    &:focus {
+      border-color: var(--sage-green);
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  &__edit-actions {
+    display: flex;
+    gap: 8px;
+  }
 }
 
 // --- Titres de section (« À prendre », « Cochés ») ---

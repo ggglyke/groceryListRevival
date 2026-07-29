@@ -5,7 +5,7 @@ import { ToastContainer, toast } from "react-toastify";
 import AdminDataService from "../services/admin.service";
 import AlertModal from "./ui/AlertModal";
 import PageLayout from "./layout/PageLayout";
-import Loader from "./ui/Loader";
+import Skeleton from "./ui/Skeleton";
 
 export default function Admin() {
   const [users, setUsers] = useState([]);
@@ -50,7 +50,7 @@ export default function Admin() {
     }
   };
 
-  if (isLoading) return <Loader />;
+  if (isLoading) return <Skeleton variant="page" />;
 
   return (
     <PageLayout breadcrumbs={[{ label: "Admin" }]} title="Administration">

@@ -1,13 +1,16 @@
 import React from "react";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaChevronUp, FaChevronDown } from "react-icons/fa";
 
-export default function AisleOrderList({ aisles, onDragEnd }) {
+export default function AisleOrderList({ aisles, onDragEnd, onMove }) {
+  const lastIndex = (aisles?.length || 0) - 1;
+
   return (
     <div className="aisle-order">
       <p className="text-small text-muted">
-        Changez l'ordre des rayons grâce au glisser-déposer. L'ordre des rayons
-        détermine l'ordre d'affichage des produits dans vos listes.
+        Changez l'ordre des rayons par glisser-déposer, ou avec les flèches
+        monter / descendre. L'ordre des rayons détermine l'ordre d'affichage des
+        produits dans vos listes.
       </p>
       <p className="fw-bold">Liste des rayons :</p>
 
@@ -34,8 +37,36 @@ export default function AisleOrderList({ aisles, onDragEnd }) {
                         {...provided.draggableProps}
                       >
                         {aisle.title}
-                        <div className="drag-handle" {...provided.dragHandleProps}>
-                          <FaBars />
+                        <div className="aisle-order__controls">
+                          {onMove && (
+                            <div className="aisle-order__arrows">
+                              <button
+                                type="button"
+                                className="aisle-order__arrow"
+                                onClick={() => onMove(index, -1)}
+                                disabled={index === 0}
+                                aria-label={`Monter ${aisle.title}`}
+                              >
+                                <FaChevronUp />
+                              </button>
+                              <button
+                                type="button"
+                                className="aisle-order__arrow"
+                                onClick={() => onMove(index, 1)}
+                                disabled={index === lastIndex}
+                                aria-label={`Descendre ${aisle.title}`}
+                              >
+                                <FaChevronDown />
+                              </button>
+                            </div>
+                          )}
+                          <div
+                            className="drag-handle"
+                            aria-label="Déplacer par glisser-déposer"
+                            {...provided.dragHandleProps}
+                          >
+                            <FaBars />
+                          </div>
                         </div>
                       </li>
                     )}

@@ -42,33 +42,32 @@ export default function ListHeader({
     <>
       {/* Titre et actions */}
       {editingTitle ? (
-        <Form onSubmit={handleSubmitTitle}>
-          <Form.Group controlId="listNewName">
-            <Form.Label className="smallUnderLabel">
-              Nouveau nom pour la liste
-            </Form.Label>
+        <div className="list-hero list-hero--editing">
+          <Form onSubmit={handleSubmitTitle} className="list-hero__edit">
             <Form.Control
               type="text"
-              className="form-control editInput"
+              className="list-hero__edit-input"
               required
               value={titleValue}
               onChange={(e) => setTitleValue(e.target.value)}
               autoFocus
+              aria-label="Nouveau nom pour la liste"
+              placeholder="Nom de la liste"
             />
-          </Form.Group>
-          <div className="mt-2">
-            <Button type="submit" variant="primary" className="me-2" size="sm">
-              Mettre à jour
-            </Button>
-            <Button
-              variant="outline-primary"
-              size="sm"
-              onClick={handleCancelEdit}
-            >
-              Annuler
-            </Button>
-          </div>
-        </Form>
+            <div className="list-hero__edit-actions">
+              <Button type="submit" variant="primary" size="sm">
+                Mettre à jour
+              </Button>
+              <Button
+                variant="outline-secondary"
+                size="sm"
+                onClick={handleCancelEdit}
+              >
+                Annuler
+              </Button>
+            </div>
+          </Form>
+        </div>
       ) : (
         <div className="list-hero">
           <div>

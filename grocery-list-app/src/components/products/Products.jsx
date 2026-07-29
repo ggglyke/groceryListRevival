@@ -5,7 +5,7 @@ import useProducts from "./useProducts";
 import ProductForm from "./ProductForm";
 import ProductList from "./ProductList";
 import EmptyProducts from "./EmptyProducts";
-import Loader from "../ui/Loader";
+import Skeleton from "../ui/Skeleton";
 import PageLayout from "../layout/PageLayout";
 
 export default function Products({ userId }) {
@@ -26,9 +26,9 @@ export default function Products({ userId }) {
     sortProducts,
   } = useProducts({ userId });
 
-  if (!userId) return <Loader />;
+  if (!userId) return <Skeleton variant="page" />;
 
-  if (isLoading) return <Loader />;
+  if (isLoading) return <Skeleton variant="page" />;
 
   return (
     <PageLayout

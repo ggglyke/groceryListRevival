@@ -4,7 +4,7 @@ import useAisles from "./useAisles";
 import AisleForm from "./AisleForm";
 import AisleList from "./AisleList";
 import EmptyAisles from "./EmptyAisles";
-import Loader from "../ui/Loader";
+import Skeleton from "../ui/Skeleton";
 import PageLayout from "../layout/PageLayout";
 
 export default function Aisles({ userId }) {
@@ -22,8 +22,8 @@ export default function Aisles({ userId }) {
     deleteAllAisles,
   } = useAisles({ userId });
 
-  if (!userId) return <Loader />;
-  if (isLoading) return <Loader />;
+  if (!userId) return <Skeleton variant="page" />;
+  if (isLoading) return <Skeleton variant="page" />;
 
   // Condition pour afficher EmptyAisles
   const hasOnlyDefaultAisle = aisles.length === 1 && aisles[0]?.isDefault;

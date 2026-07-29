@@ -5,7 +5,7 @@ import useList from "./useList";
 import ListHeader from "./ListHeader";
 import ProductSearchBar from "./ProductSearchBar";
 import ProductsByAisle from "./ProductsByAisle";
-import Loader from "../ui/Loader";
+import Skeleton from "../ui/Skeleton";
 import PageLayout from "../layout/PageLayout";
 import AlertModal from "../ui/AlertModal";
 
@@ -127,9 +127,9 @@ export default function List({ userId }) {
     }, 250);
   };
 
-  if (!userId) return <Loader />;
+  if (!userId) return <Skeleton variant="page" />;
   if (listDeleted) return <Navigate to="/lists" replace={true} />;
-  if (isLoading) return <Loader />;
+  if (isLoading) return <Skeleton variant="page" />;
 
   return (
     <PageLayout

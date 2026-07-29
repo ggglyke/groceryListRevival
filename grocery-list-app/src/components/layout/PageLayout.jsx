@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
  * @param {React.ReactNode} children - Contenu de la page
  * @param {React.ReactNode} headerActions - Actions optionnelles à droite du titre
  * @param {string} error - Message d'erreur optionnel
+ * @param {boolean} bare - Si vrai, pas de carte blanche (contenu directement sur le fond)
  */
 export default function PageLayout({
   breadcrumbs = [],
@@ -20,47 +21,41 @@ export default function PageLayout({
   // S'assurer que breadcrumbs est toujours un tableau
   const breadcrumbsArray = Array.isArray(breadcrumbs) ? breadcrumbs : [];
 
-  // Conteneur : carte blanche par défaut, ou transparent ("bare") pour laisser
-  // les cartes/éléments respirer directement sur le fond de page.
-  const containerClass = bare
-    ? "col-sm-12 col-md-8 col-lg-6 mt-5 pt-2"
-    : "col-sm-12 col-md-8 col-lg-6 mt-5 list-container px-4 px-md-5 py-4";
+  // La carte blanche (ou rien en mode "bare") entoure uniquement le contenu ;
+  // le fil d'Ariane est aligné au-dessus, dans la même colonne centrée.
+  const cardClass = bare ? "pt-1" : "list-container px-4 px-md-5 py-4";
 
   return (
-    <>
-      {/* Breadcrumbs */}
-      <div className="breadcrumbs">
-        <div className="container">
-          <div className="row">
-            <div className="col py-2 text-muted">
-              <Link to="/">Accueil</Link>
-              {breadcrumbsArray.length > 0 && " > "}
-              {breadcrumbsArray.map((crumb, index) => (
-                <React.Fragment key={index}>
-                  {crumb.path ? (
-                    <Link to={crumb.path}>{crumb.label}</Link>
-                  ) : (
-                    <span>{crumb.label}</span>
-                  )}
-                  {index < breadcrumbsArray.length - 1 && " > "}
-                </React.Fragment>
-              ))}
+    <div className="container">
+      <div className="row justify-content-center">
+        <div className="col-sm-12 col-md-8 col-lg-6 mt-4">
+          {/* Fil d'Ariane, aligné avec le contenu */}
+          <nav className="breadcrumbs" aria-label="Fil d'Ariane">
+            <Link to="/">Accueil</Link>
+            {breadcrumbsArray.map((crumb, index) => (
+              <React.Fragment key={index}>
+                <span className="breadcrumbs__sep" aria-hidden="true">
+                  ›
+                </span>
+                {crumb.path ? (
+                  <Link to={crumb.path}>{crumb.label}</Link>
+                ) : (
+                  <span className="breadcrumbs__current" aria-current="page">
+                    {crumb.label}
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </nav>
+
+          {error && (
+            <div className="alert alert-danger" role="alert">
+              {error}
             </div>
-          </div>
-        </div>
-      </div>
+          )}
 
-      {/* Contenu principal */}
-      <div className="container">
-        {error && (
-          <div className="alert alert-danger" role="alert">
-            {error}
-          </div>
-        )}
-
-        <div className="row justify-content-center">
-          <div className={containerClass}>
-            {/* Header avec titre et actions */}
+          {/* Contenu (carte blanche ou transparent) */}
+          <div className={cardClass}>
             {(title || headerActions) && (
               <div className="d-flex justify-content-between align-items-center mb-4">
                 {title && <h1 className="mb-0">{title}</h1>}
@@ -68,11 +63,10 @@ export default function PageLayout({
               </div>
             )}
 
-            {/* Contenu de la page */}
             {children}
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

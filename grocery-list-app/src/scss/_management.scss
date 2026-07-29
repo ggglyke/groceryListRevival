@@ -78,4 +78,36 @@
       color: var(--hunter-green);
     }
   }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__arrows {
+    display: flex;
+    gap: 2px;
+  }
+
+  &__arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+
+    &:hover:not([disabled]) {
+      background: var(--vanilla-cream);
+      color: var(--hunter-green);
+    }
+
+    &[disabled] {
+      opacity: .35;
+      cursor: default;
+    }
+  }
 }

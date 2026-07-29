@@ -249,11 +249,31 @@
 }
 
 .breadcrumbs {
-  background-color: transparent;
-  font-size: 14px;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  color: var(--ink-faint);
+
   a {
-    color: inherit;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--hunter-green);
+      text-decoration: underline;
+    }
+  }
+
+  &__sep {
+    color: var(--ink-faint);
+  }
+
+  &__current {
+    color: var(--ink-faint);
   }
 }
 
@@ -434,3 +454,6 @@
 
 // 7. Menus déroulants contextuels
 @import "menus";
+
+// 8. Skeletons de chargement
+@import "skeleton";

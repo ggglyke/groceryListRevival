@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import useMagasins from "./useMagasins";
 import MagasinItem from "./MagasinItem";
 import EmptyMagasins from "./EmptyMagasins";
-import Loader from "../ui/Loader";
+import Skeleton from "../ui/Skeleton";
 import PageLayout from "../layout/PageLayout";
 
 export default function Magasins({ userId }) {
@@ -11,8 +11,8 @@ export default function Magasins({ userId }) {
   const [currentMagasin, setCurrentMagasin] = useState(null);
   const [editMagasinTitle, setEditMagasinTitle] = useState("");
 
-  if (!userId) return <Loader />;
-  if (isLoading) return <Loader />;
+  if (!userId) return <Skeleton variant="page" />;
+  if (isLoading) return <Skeleton variant="page" />;
 
   return (
     <>
