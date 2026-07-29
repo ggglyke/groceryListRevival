@@ -1,0 +1,81 @@
+// =============================================================
+//  Pages de gestion — Produits, Rayons, Magasins, config magasin
+//  (importé en dernier)
+// =============================================================
+
+// Lignes de liste génériques (les produits de la liste ouverte sont gérés
+// par _list-view via .list-group .product, plus spécifique).
+.list-group-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 8px;
+
+  &:last-child { border-bottom: none; }
+}
+
+.list-group-item-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+// Bouton menu « … » (Dropdown.Toggle) des items de gestion
+.edit .dropdown-toggle.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  border-radius: 10px;
+  padding: .35rem .55rem;
+  line-height: 1;
+  box-shadow: none;
+
+  &::after { display: none; } // retire le caret
+
+  &:hover,
+  &:focus {
+    background: var(--vanilla-cream);
+    color: var(--hunter-green);
+    border-color: var(--line);
+  }
+}
+
+// Barre de tri des produits
+.sorting {
+  gap: 8px;
+
+  .sortItem {
+    color: var(--ink-soft);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color .14s;
+
+    &:hover { color: var(--hunter-green); }
+  }
+}
+
+// Ordre des rayons (config magasin) — cartes déplaçables
+.aisle-order {
+  .list-group-item {
+    border: 1px solid var(--line) !important;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    background: #fff;
+    padding: 12px 14px;
+    transition: box-shadow .15s, border-color .15s;
+  }
+
+  .drag-handle {
+    color: var(--ink-faint);
+    cursor: grab;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+
+    &:hover {
+      background: var(--vanilla-cream);
+      color: var(--hunter-green);
+    }
+  }
+}

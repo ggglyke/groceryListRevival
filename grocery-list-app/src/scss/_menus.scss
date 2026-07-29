@@ -1,0 +1,50 @@
+// =============================================================
+//  Menus déroulants (contextuels) — arrondis, ombre douce
+// =============================================================
+
+.dropdown-menu {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  background-clip: padding-box;
+}
+
+// Menu clair (items de gestion, en-têtes, création de liste)
+.dropdown-menu:not([data-bs-theme="dark"]) {
+  .dropdown-item {
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-weight: 500;
+    color: var(--ink);
+
+    &:hover,
+    &:focus {
+      background: var(--vanilla-cream);
+      color: var(--hunter-green);
+    }
+
+    &:active {
+      background: var(--sage-green);
+      color: #fff;
+    }
+
+    // L'action destructive garde son rouge (span .text-danger à l'intérieur)
+    .text-danger { color: var(--danger) !important; }
+  }
+}
+
+// Menu sombre (menu utilisateur dans la navbar)
+.dropdown-menu[data-bs-theme="dark"] {
+  border-color: rgba(255, 255, 255, .12);
+
+  .dropdown-item {
+    border-radius: 9px;
+    padding: 8px 12px;
+  }
+}
+
+.dropdown-divider {
+  border-color: var(--line);
+  margin: 5px 4px;
+}

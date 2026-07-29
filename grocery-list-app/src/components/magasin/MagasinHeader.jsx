@@ -57,8 +57,8 @@ export default function MagasinHeader({
           </div>
         </Form>
       ) : (
-        <div className="d-flex justify-content-between align-items-center mb-4">
-          <h1>{magasin?.title}</h1>
+        <div className="list-hero">
+          <h1 className="mb-0">{magasin?.title}</h1>
           <Dropdown>
             <Dropdown.Toggle variant="outline-secondary" id="dropdown-basic">
               <FaCog />

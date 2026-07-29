@@ -1,6 +1,7 @@
 import React from "react";
 import { ListGroup, Dropdown, Form } from "react-bootstrap";
 import { BsExclamationTriangle } from "react-icons/bs";
+import { FaEllipsisV } from "react-icons/fa";
 import TooltipComponent from "../reusable/tooltip.component";
 
 export default function AisleItem({
@@ -55,7 +56,10 @@ export default function AisleItem({
               <Dropdown.Toggle
                 variant="outline-secondary"
                 id="dropdown-basic"
-              ></Dropdown.Toggle>
+                aria-label="Actions du rayon"
+              >
+                <FaEllipsisV />
+              </Dropdown.Toggle>
 
               <Dropdown.Menu>
                 <Dropdown.Item onClick={handleEdit}>

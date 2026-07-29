@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ListGroup, Dropdown, Form } from "react-bootstrap";
 import { BsExclamationTriangle } from "react-icons/bs";
+import { FaEllipsisV } from "react-icons/fa";
 
 export default function ProductItem({
   product,
@@ -71,7 +72,10 @@ export default function ProductItem({
               <Dropdown.Toggle
                 variant="outline-secondary"
                 id="dropdown-basic"
-              ></Dropdown.Toggle>
+                aria-label="Actions du produit"
+              >
+                <FaEllipsisV />
+              </Dropdown.Toggle>
 
               <Dropdown.Menu>
                 <Dropdown.Item onClick={() => onEdit(product)}>

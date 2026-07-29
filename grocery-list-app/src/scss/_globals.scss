@@ -31,13 +31,11 @@
   --radius:     18px;
 }
 
-// Fond de page (mint-cream + halos très doux) — subtil pour ne pas casser
-// les conteneurs blancs existants.
+// Fond de page : dégradé vertical uniforme (pas de halos de coin, qui
+// apparaissaient comme des « blocs blancs » aux angles des cartes).
+// Teinte légèrement plus soutenue que le blanc pour que les cartes ressortent.
 body {
-  background:
-    radial-gradient(1100px 520px at 92% -8%, #eef6e2 0%, transparent 55%),
-    radial-gradient(760px 440px at -6% 2%, #f6f0dd 0%, transparent 52%),
-    var(--bg);
+  background: linear-gradient(180deg, #f1f5ec 0%, #e9efe4 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   color: var(--ink);

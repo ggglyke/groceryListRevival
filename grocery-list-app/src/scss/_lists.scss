@@ -16,6 +16,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  background-clip: padding-box; // évite le débordement blanc aux coins arrondis
   color: var(--ink);
   text-decoration: none;
   position: relative;

@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ListGroup, Dropdown, Form } from "react-bootstrap";
 import { BsExclamationTriangle } from "react-icons/bs";
+import { FaEllipsisV } from "react-icons/fa";
 import Moment from "react-moment";
 
 export default function MagasinItem({
@@ -59,7 +60,10 @@ export default function MagasinItem({
               <Dropdown.Toggle
                 variant="outline-secondary"
                 id="dropdown-basic"
-              ></Dropdown.Toggle>
+                aria-label="Actions du magasin"
+              >
+                <FaEllipsisV />
+              </Dropdown.Toggle>
 
               <Dropdown.Menu>
                 <Dropdown.Item onClick={handleEdit}>

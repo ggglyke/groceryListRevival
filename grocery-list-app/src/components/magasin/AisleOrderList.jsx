@@ -4,12 +4,12 @@ import { FaBars } from "react-icons/fa";
 
 export default function AisleOrderList({ aisles, onDragEnd }) {
   return (
-    <div>
-      <p className="text-small">
+    <div className="aisle-order">
+      <p className="text-small text-muted">
         Changez l'ordre des rayons grâce au glisser-déposer. L'ordre des rayons
         détermine l'ordre d'affichage des produits dans vos listes.
       </p>
-      <p>Liste des rayons :</p>
+      <p className="fw-bold">Liste des rayons :</p>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="droppable-1">
@@ -34,8 +34,8 @@ export default function AisleOrderList({ aisles, onDragEnd }) {
                         {...provided.draggableProps}
                       >
                         {aisle.title}
-                        <div {...provided.dragHandleProps}>
-                          <FaBars className="text-muted" />
+                        <div className="drag-handle" {...provided.dragHandleProps}>
+                          <FaBars />
                         </div>
                       </li>
                     )}
