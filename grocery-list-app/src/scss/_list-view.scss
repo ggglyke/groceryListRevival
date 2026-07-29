@@ -83,6 +83,53 @@
     display: flex;
     gap: 8px;
   }
+
+  // Magasin sous le nom (vue normale)
+  &__store {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--hunter-green);
+
+    svg { width: 13px; height: 13px; }
+  }
+
+  // Champs en mode édition
+  &__edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__edit-label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--hunter-green);
+    margin: 0;
+  }
+
+  &__edit-field .form-select {
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    &:focus { border-color: var(--sage-green); box-shadow: none; }
+  }
+
+  &__edit-link {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--hunter-green);
+    text-decoration: none;
+    margin-top: 1px;
+
+    &:hover { text-decoration: underline; }
+  }
 }
 
 // --- Titres de section (« À prendre », « Cochés ») ---
@@ -128,6 +175,19 @@
     height: 23px;
     border-radius: 8px;
     border: 2px solid #d3ddc2;
+    position: relative;
+  }
+
+  // Centre le checkmark "✓" dans la case (remplace les marges d'origine)
+  .check-area:hover .tick::after,
+  &.checked .check-area .tick::after {
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: grid;
+    place-items: center;
+    line-height: 1;
   }
 
   .check-area:hover .tick::after {
@@ -143,15 +203,10 @@
     .check-area .tick {
       background-color: var(--sage-green) !important;
       border-color: var(--sage-green) !important;
-
-      &::after { color: #fff !important; }
     }
 
-    .check-area:hover .tick {
-      background-color: var(--sage-green) !important;
-
-      &::after { color: #fff !important; }
-    }
+    .check-area .tick::after { color: #fff !important; }
+    .check-area:hover .tick::after { color: #fff !important; }
   }
 
   // Actions crayon / croix : au survol sur desktop
