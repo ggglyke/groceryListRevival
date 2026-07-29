@@ -1,0 +1,66 @@
+// =============================================================
+//  Styles globaux & variables CSS runtime (palette « vert frais »)
+//  Importé APRÈS bootstrap.scss.
+// =============================================================
+
+:root {
+  // Palette
+  --hunter-green: #386641;
+  --sage-green:   #6a994e;
+  --yellow-green: #a7c957;
+  --vanilla-cream:#f2e8cf;
+
+  // Encre (foncée pour respecter WCAG AA ~4.5:1)
+  --ink:       #243528;
+  --ink-soft:  #4e6350;
+  --ink-faint: #647a6a;
+
+  // Surfaces & lignes
+  --surface:    #ffffff;
+  --bg:         #fbfdf7;
+  --cream-soft: #faf6ea;
+  --line:       #e9ecdf;
+
+  // Danger
+  --danger:      #b3452f;
+  --danger-soft: #fbeae6;
+
+  // Ombres & formes
+  --shadow:     0 1px 2px rgba(36, 53, 40, .04), 0 10px 30px rgba(56, 102, 65, .10);
+  --shadow-btn: 0 8px 22px rgba(106, 153, 78, .30);
+  --radius:     18px;
+}
+
+// Fond de page (mint-cream + halos très doux) — subtil pour ne pas casser
+// les conteneurs blancs existants.
+body {
+  background:
+    radial-gradient(1100px 520px at 92% -8%, #eef6e2 0%, transparent 55%),
+    radial-gradient(760px 440px at -6% 2%, #f6f0dd 0%, transparent 52%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+}
+
+// Focus clavier visible et cohérent partout.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--hunter-green);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+// Cibles tactiles : sur pointeur grossier (doigt), garantir ~44px de hauteur
+// cliquable sur les contrôles interactifs, sans changer le visuel.
+@media (pointer: coarse) {
+  .btn,
+  .form-control,
+  .form-select {
+    min-height: 44px;
+  }
+}

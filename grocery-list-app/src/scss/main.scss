@@ -1,4 +1,11 @@
+// 1. Thème : surcharges de variables Bootstrap (AVANT bootstrap)
+@import "theme";
+
+// 2. Bootstrap (compilé depuis les sources, avec le thème appliqué)
 @import "~bootstrap/scss/bootstrap.scss";
+
+// 3. Variables CSS runtime + styles globaux (APRÈS bootstrap)
+@import "globals";
 
 .text-small {
   font-size: 12px;

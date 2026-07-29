@@ -1,0 +1,37 @@
+// =============================================================
+//  Thème GroceryList — surcharges de variables Bootstrap
+//  IMPORTANT : ce fichier doit être importé AVANT bootstrap.scss
+//  (les variables Bootstrap sont déclarées en !default).
+//  Direction « vert frais » validée en maquette.
+// =============================================================
+
+// --- Palette (source de vérité) ---
+$hunter-green:  #386641;
+$sage-green:    #6a994e;
+$yellow-green:  #a7c957;
+$vanilla-cream: #f2e8cf;
+
+// --- Couleurs de thème Bootstrap ---
+$primary:   $sage-green;
+$secondary: #6c7a6f;
+$success:   $sage-green;
+$danger:    #b3452f;
+$dark:      #243528;
+
+// --- Encre (textes) ---
+$body-color: #243528;
+
+// --- Typographie ---
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// --- Formes ---
+$border-radius:    .625rem;
+$border-radius-sm: .45rem;
+$border-radius-lg: .9rem;
+
+// --- Liens ---
+$link-color:            $hunter-green;
+$link-hover-color:      darken($hunter-green, 8%);
+$link-decoration:       none;
+$link-hover-decoration: underline;
