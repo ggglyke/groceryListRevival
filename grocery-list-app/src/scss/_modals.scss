@@ -1,0 +1,33 @@
+// =============================================================
+//  Modales — cohérentes avec le design (coins arrondis, ombre douce)
+// =============================================================
+
+.modal-content {
+  border: none;
+  border-radius: 18px;
+  background-clip: padding-box;
+  box-shadow: 0 24px 60px rgba(36, 53, 40, .28);
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px;
+
+  .modal-title {
+    font-weight: 800;
+    letter-spacing: -.01em;
+    font-size: 1.1rem;
+  }
+}
+
+.modal-body {
+  padding: 18px 20px;
+  color: var(--ink);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--line);
+  padding: 14px 20px;
+  gap: 6px;
+}

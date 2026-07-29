@@ -194,31 +194,48 @@
 .search {
   position: relative;
   .dataResult {
-    margin-top: 5px;
-    width: 300px;
-    max-height: 250px;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    margin-top: 6px;
+    width: 100%;
+    max-height: 280px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    background-color: #fff;
+    background-clip: padding-box;
+    padding: 6px;
     overflow: hidden;
     overflow-y: auto;
     position: absolute;
-    z-index: 9;
-    background-color: #fff;
+    z-index: 20;
     .dataItem {
       width: 100%;
-      color: #232323;
+      color: var(--ink);
       cursor: pointer;
       margin: 0;
-      padding: 0.25rem 0.5rem;
-      // &.selected { background-color supprimé : on garde juste le point vert }
+      padding: 9px 12px;
+      border-radius: 10px;
+      transition: background-color 0.14s;
       &:hover {
-        background-color: #ddd;
+        background-color: var(--vanilla-cream);
       }
       p {
         margin-bottom: 0;
+        font-weight: 500;
         a {
           text-decoration: none;
           color: inherit;
         }
+      }
+      p.text-muted {
+        font-weight: 400;
+        color: var(--ink-faint) !important;
+      }
+    }
+    // Encart "le produit n'existe pas" : pas d'effet de survol cliquable
+    &.productDoesNotExist .dataItem {
+      cursor: default;
+      &:hover {
+        background-color: transparent;
       }
     }
   }
@@ -456,3 +473,6 @@
 
 // 8. Skeletons de chargement
 @import "skeleton";
+
+// 9. Modales
+@import "modals";
