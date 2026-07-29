@@ -1,0 +1,100 @@
+// =============================================================
+//  Page « Mes listes » — cartes avec barre d'accent
+// =============================================================
+
+.lists-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+
+  // Barre d'accent pleine hauteur, coupée par l'arrondi
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--line);
+  }
+
+  &--groc::before   { background: var(--sage-green); }
+  &--simple::before { background: var(--yellow-green); }
+
+  &:hover,
+  &:focus {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: #dbe7cb;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding-left: 6px;
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  &__sub {
+    font-size: .78rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__badge {
+    font-size: .68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e8f1dd;
+    color: var(--hunter-green);
+  }
+
+  &--simple &__badge {
+    background: #f0f4e0;
+    color: #6f8a3d;
+  }
+
+  &__dot { color: #cdd8bf; }
+
+  &__count {
+    background: var(--vanilla-cream);
+    color: var(--hunter-green);
+    font-weight: 700;
+    font-size: .78rem;
+    padding: 7px 12px;
+    border-radius: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__chev {
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+}

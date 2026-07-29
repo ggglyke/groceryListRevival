@@ -14,51 +14,52 @@ export default function Lists({ userId }) {
   if (!userId) return <Loader />;
   if (isLoading) return <Loader />;
 
+  const createDropdown = (
+    <Dropdown>
+      <Dropdown.Toggle variant="primary" id="dropdown-basic">
+        Créer une liste
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu>
+        <Dropdown.Item onClick={() => createList(false)}>
+          Liste simple
+          <TooltipComponent
+            config={{ size: ".75em" }}
+            text={[
+              "Des éléments à cocher, c'est tout.",
+              <br />,
+              " Idéal pour une TODO list.",
+            ]}
+          />
+        </Dropdown.Item>
+        <Dropdown.Item onClick={() => createList(true)}>
+          Liste de courses (rayonnage, magasin)
+          <TooltipComponent
+            config={{ size: ".75em" }}
+            text={[
+              "Une liste que vous attribuez à un magasin, avec des rayons dans un ordre que vous définissez. ",
+              <br />,
+              " Idéal pour une liste de courses.",
+            ]}
+          />
+        </Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+
   return (
     <>
       {lists.length > 0 ? (
         <PageLayout
           breadcrumbs={[{ label: "Listes", path: "/lists" }]}
-          title="Toutes vos listes"
+          title="Mes listes"
+          headerActions={createDropdown}
           error={error}
         >
-          <div className="list-group">
+          <div className="lists-cards">
             {lists.map((list) => (
               <ListItem key={list._id} list={list} />
             ))}
-          </div>
-
-          <div className="mt-4 d-flex justify-content-center">
-            <Dropdown>
-              <Dropdown.Toggle variant="success" id="dropdown-basic">
-                Créer une liste
-              </Dropdown.Toggle>
-
-              <Dropdown.Menu>
-                <Dropdown.Item onClick={() => createList(false)}>
-                  Liste simple
-                  <TooltipComponent
-                    config={{ size: ".75em" }}
-                    text={[
-                      "Des éléments à cocher, c'est tout.",
-                      <br />,
-                      " Idéal pour une TODO list.",
-                    ]}
-                  />
-                </Dropdown.Item>
-                <Dropdown.Item onClick={() => createList(true)}>
-                  Liste de courses (rayonnage, magasin)
-                  <TooltipComponent
-                    config={{ size: ".75em" }}
-                    text={[
-                      "Une liste que vous attribuez à un magasin, avec des rayons dans un ordre que vous définissez. ",
-                      <br />,
-                      " Idéal pour une liste de courses.",
-                    ]}
-                  />
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
           </div>
         </PageLayout>
       ) : (

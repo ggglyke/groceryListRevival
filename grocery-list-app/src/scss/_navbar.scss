@@ -1,0 +1,66 @@
+// =============================================================
+//  Navbar — dégradé vert frais
+// =============================================================
+
+.app-navbar {
+  background: linear-gradient(120deg, var(--hunter-green), #437a4e 60%, var(--sage-green));
+  box-shadow: 0 2px 14px rgba(56, 102, 65, .18);
+
+  .app-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: #fff;
+  }
+
+  .app-navbar__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .2);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, .85) !important;
+    font-weight: 600;
+    border-radius: 9px;
+    padding: .45rem .8rem;
+    transition: background-color .15s, color .15s;
+
+    &:hover,
+    &:focus {
+      background: rgba(255, 255, 255, .14);
+      color: #fff !important;
+    }
+
+    &.active {
+      background: rgba(255, 255, 255, .22);
+      color: #fff !important;
+    }
+  }
+
+  // Badge d'état serveur : lisible sur fond vert
+  .badge {
+    font-weight: 600;
+    padding: .4rem .7rem;
+  }
+
+  // Menu utilisateur
+  .dropdown-toggle.btn {
+    border-color: rgba(255, 255, 255, .35);
+    color: #fff;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .5);
+    }
+  }
+}

@@ -1,0 +1,27 @@
+// =============================================================
+//  Boutons — dégradé vert frais sur les actions primaires
+// =============================================================
+
+.btn-primary,
+.btn-success {
+  background-image: linear-gradient(120deg, var(--sage-green), var(--hunter-green));
+  border-color: transparent;
+  box-shadow: var(--shadow-btn);
+  font-weight: 600;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:not(:disabled):not(.disabled):active {
+    background-image: linear-gradient(120deg, #5f8a48, var(--hunter-green));
+    border-color: transparent;
+  }
+}
+
+// Bouton "danger" en outline discret (actions destructives)
+.btn-outline-danger {
+  --bs-btn-color: var(--danger);
+  --bs-btn-border-color: #e6c6bf;
+  --bs-btn-hover-bg: var(--danger);
+  --bs-btn-hover-border-color: var(--danger);
+}

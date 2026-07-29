@@ -7,6 +7,11 @@
 // 3. Variables CSS runtime + styles globaux (APRÈS bootstrap)
 @import "globals";
 
+// 4. Composants restylés
+@import "buttons";
+@import "navbar";
+@import "lists";
+
 .text-small {
   font-size: 12px;
 }
@@ -70,13 +75,14 @@
 }
 
 .list-container {
-  background-color: #fff;
-  border-radius: 6px;
-  border-top: 8px solid $primary;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
-    rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
   h1 {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
   }
 }
 

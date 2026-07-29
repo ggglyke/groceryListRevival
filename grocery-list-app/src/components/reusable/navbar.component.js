@@ -4,9 +4,10 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import Badge from "react-bootstrap/Badge";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import Dropdown from "react-bootstrap/Dropdown";
 import DropdownButton from "react-bootstrap/DropdownButton";
+import { FaShoppingBasket } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 import useBackendStatus from "../../hooks/useBackendStatus";
 import UserDataService from "../../services/user.service";
@@ -46,9 +47,12 @@ export default function SiteNavbar() {
   const statusBadge = getStatusBadgeProps();
 
   return (
-    <Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
+    <Navbar collapseOnSelect expand="lg" variant="dark" className="app-navbar">
       <Container>
-        <Navbar.Brand as={Link} to="/">
+        <Navbar.Brand as={Link} to="/" className="app-navbar__brand">
+          <span className="app-navbar__mark">
+            <FaShoppingBasket />
+          </span>
           Liste de courses
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
@@ -57,16 +61,16 @@ export default function SiteNavbar() {
           className="d-lg-flex justify-content-between"
         >
           <Nav>
-            <Nav.Link as={Link} to="/lists">
+            <Nav.Link as={NavLink} to="/lists">
               Listes
             </Nav.Link>
-            <Nav.Link as={Link} to="/products">
+            <Nav.Link as={NavLink} to="/products">
               Produits
             </Nav.Link>
-            <Nav.Link as={Link} to="/aisles">
+            <Nav.Link as={NavLink} to="/aisles">
               Rayons
             </Nav.Link>
-            <Nav.Link as={Link} to="/magasins">
+            <Nav.Link as={NavLink} to="/magasins">
               Magasins
             </Nav.Link>
           </Nav>
