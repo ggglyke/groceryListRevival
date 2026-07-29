@@ -53,7 +53,7 @@ export default function Admin() {
   if (isLoading) return <Skeleton variant="page" />;
 
   return (
-    <PageLayout breadcrumbs={[{ label: "Admin" }]} title="Administration">
+    <PageLayout breadcrumbs={[{ label: "Admin" }]} title="Administration" wide>
       <Table striped hover responsive size="sm" className="admin-table">
         <thead>
           <tr>

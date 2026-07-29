@@ -17,6 +17,7 @@ export default function PageLayout({
   headerActions,
   error,
   bare = false,
+  wide = false,
 }) {
   // S'assurer que breadcrumbs est toujours un tableau
   const breadcrumbsArray = Array.isArray(breadcrumbs) ? breadcrumbs : [];
@@ -25,10 +26,16 @@ export default function PageLayout({
   // le fil d'Ariane est aligné au-dessus, dans la même colonne centrée.
   const cardClass = bare ? "pt-1" : "list-container px-4 px-md-5 py-4";
 
+  // Largeur de colonne : étroite et centrée par défaut, ou pleine largeur
+  // du conteneur ("wide", ex. table Admin) pour éviter le scroll horizontal.
+  const colClass = wide
+    ? "col-12 mt-4"
+    : "col-sm-12 col-md-8 col-lg-6 mt-4";
+
   return (
     <div className="container">
       <div className="row justify-content-center">
-        <div className="col-sm-12 col-md-8 col-lg-6 mt-4">
+        <div className={colClass}>
           {/* Fil d'Ariane, aligné avec le contenu */}
           <nav className="breadcrumbs mb-3 px-2" aria-label="Fil d'Ariane">
             <Link to="/">Accueil</Link>
