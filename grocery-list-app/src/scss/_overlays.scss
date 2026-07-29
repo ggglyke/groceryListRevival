@@ -1,0 +1,57 @@
+// =============================================================
+//  Overlays — toasts (react-toastify) & tooltips (react-bootstrap)
+// =============================================================
+
+// --- Toasts ---
+// Surcharge des variables react-toastify (icône + barre de progression)
+:root {
+  --toastify-icon-color-success: var(--sage-green);
+  --toastify-color-progress-success: var(--sage-green);
+  --toastify-icon-color-error: var(--danger);
+  --toastify-color-progress-error: var(--danger);
+  --toastify-icon-color-warning: #d9a441;
+  --toastify-color-progress-warning: #d9a441;
+  --toastify-icon-color-info: var(--sage-green);
+  --toastify-color-progress-info: var(--sage-green);
+}
+
+// Couleur de la coche / icône selon le type (!important : le CSS de
+// react-toastify est chargé après main.scss)
+.Toastify__toast--success .Toastify__toast-icon svg { fill: var(--sage-green) !important; }
+.Toastify__toast--error   .Toastify__toast-icon svg { fill: var(--danger) !important; }
+.Toastify__toast--warning .Toastify__toast-icon svg { fill: #d9a441 !important; }
+
+.Toastify__toast {
+  border-radius: 14px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 10px 30px rgba(36, 53, 40, .16);
+  color: var(--ink);
+}
+
+.Toastify__toast--success { border-left: 4px solid var(--sage-green); }
+.Toastify__toast--error   { border-left: 4px solid var(--danger); }
+.Toastify__toast--warning { border-left: 4px solid #d9a441; }
+.Toastify__toast--info    { border-left: 4px solid var(--sage-green); }
+
+.Toastify__progress-bar--success { background: var(--sage-green) !important; }
+.Toastify__progress-bar--error   { background: var(--danger) !important; }
+.Toastify__progress-bar--warning { background: #d9a441 !important; }
+.Toastify__progress-bar--info    { background: var(--sage-green) !important; }
+
+// --- Tooltip d'aide ---
+.tooltip {
+  --bs-tooltip-bg: var(--ink);
+  --bs-tooltip-color: #fff;
+  --bs-tooltip-border-radius: 10px;
+  --bs-tooltip-opacity: 1;
+}
+
+.tooltip-inner {
+  background-color: var(--ink); // filet de sécurité si les vars ne s'appliquent pas
+  color: #fff;
+  padding: 8px 11px;
+  font-size: .8rem;
+  line-height: 1.4;
+  box-shadow: 0 8px 22px rgba(36, 53, 40, .22);
+  max-width: 240px;
+}
