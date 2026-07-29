@@ -39,17 +39,35 @@
   }
 }
 
-// Barre de tri des produits
+// Barre de tri des produits — chips bordées
 .sorting {
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
   gap: 8px;
 
   .sortItem {
-    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
     font-weight: 600;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
     cursor: pointer;
-    transition: color .14s;
+    transition: color .14s, border-color .14s, background-color .14s;
 
-    &:hover { color: var(--hunter-green); }
+    svg { color: var(--ink-faint); }
+
+    &:hover {
+      color: var(--hunter-green);
+      border-color: var(--sage-green);
+      background: var(--mint-cream, #fbfdf7);
+
+      svg { color: var(--hunter-green); }
+    }
   }
 }
 
