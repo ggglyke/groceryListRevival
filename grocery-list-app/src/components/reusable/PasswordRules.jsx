@@ -1,5 +1,5 @@
 import React from "react";
-import { FaCheck, FaTimes, FaCircle } from "react-icons/fa";
+import { FaCheck, FaTimes } from "react-icons/fa";
 import "./PasswordRules.scss";
 
 const RULES = [
@@ -29,13 +29,13 @@ export default function PasswordRules({ password = "" }) {
             : "invalid";
           return (
             <li key={label} className={`password-rules__item password-rules__item--${state}`}>
-              {state === "neutral" ? (
-                <FaCircle className="password-rules__bullet" />
-              ) : state === "valid" ? (
-                <FaCheck />
-              ) : (
-                <FaTimes />
-              )}
+              <span className="password-rules__badge">
+                {state === "valid" ? (
+                  <FaCheck />
+                ) : state === "invalid" ? (
+                  <FaTimes />
+                ) : null}
+              </span>
               <span>{label}</span>
             </li>
           );

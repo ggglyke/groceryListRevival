@@ -84,43 +84,39 @@ export default function VerifyEmail() {
     <div className="container ">
       <div className="row d-flex justify-content-center ">
         <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-5 py-4 d-flex flex-column">
-          <div
-            className={`img-container ${status === "success" ? "img-container--plain" : ""}`}
-          >
-            {status === "success" ? (
+          {status === "success" && (
+            <div className="img-container img-container--plain">
               <AnimatedCheckmark />
-            ) : (
-              <img src="./logo192.png" alt="" />
-            )}
-          </div>
+            </div>
+          )}
 
           {status === "loading" && (
             <>
-              <h2 className="mt-4 mb-5 text-center">Vérification de l'email</h2>
-              <p className="text-center">Vérification en cours...</p>
+              <h2 className="mt-2 mb-2 text-center">Vérification de l'email</h2>
+              <p className="text-center mb-0">Vérification en cours…</p>
             </>
           )}
 
           {status === "success" && (
             <>
-              <h2 className="mt-4 mb-5 text-center">Compte vérifié</h2>
+              <h2 className="mt-2 mb-2 text-center">Compte vérifié</h2>
               <p className="text-center">
-                Votre email a été vérifié avec succès.
-                <br /> Vous pouvez maintenant{" "}
+                Votre email a été vérifié avec succès. Vous pouvez maintenant{" "}
                 <Link to="/login">vous connecter</Link>.
               </p>
-              <p className="text-center">
+              <div className="auth-links">
                 <Link to="/">Découvrir comment utiliser l'application</Link>
-              </p>
+              </div>
             </>
           )}
 
           {status === "error" && (
             <>
+              <h2 className="mt-2 mb-2 text-center">Vérification échouée</h2>
               <p className="text-center text-danger">{message}</p>
-              <p className="text-center">
+              <div className="auth-links">
                 <Link to="/login">Retour à la connexion</Link>
-              </p>
+              </div>
             </>
           )}
         </div>

@@ -112,18 +112,14 @@ export default function Login() {
     <div className="container ">
       <div className="row d-flex justify-content-center ">
         <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-5 py-4 d-flex flex-column">
-          <div className="img-container">
-            <img src="./logo192.png" alt="" />
-          </div>
-          <h2 className="mt-4 mb-5 text-center">Se connecter</h2>
+          <h2 className="mt-2 mb-1 text-center">Connexion</h2>
+          <p className="form-subtitle text-center mb-4">Ravi de vous revoir</p>
           <Form onSubmit={(e) => handleSubmit(e)}>
             <Form.Group controlId="email" className="mb-3">
-              <Form.Label>
-                Adresse email <span className="text-danger">*</span>
-              </Form.Label>
+              <Form.Label>Email</Form.Label>
               <Form.Control
                 type="email"
-                placeholder="Ex: philippe@grues-passion.fr"
+                placeholder="vous@exemple.com"
                 name="email"
                 autoComplete="email"
                 values={values.email}
@@ -133,9 +129,7 @@ export default function Login() {
               />
             </Form.Group>
             <Form.Group controlId="password">
-              <Form.Label>
-                Mot de passe <span className="text-danger">*</span>
-              </Form.Label>
+              <Form.Label>Mot de passe</Form.Label>
               <PasswordInput
                 controlId="password"
                 placeholder="Mot de passe"
@@ -164,14 +158,10 @@ export default function Login() {
               </Button>
             </div>
           )}
-          <Form.Text muted>
-            <p className="text-center">
-              <Link to="/forgot-password">Mot de passe oublié ?</Link>
-            </p>
-            <p className="mt-4 text-center">
-              Pas encore de compte ? <Link to="/register">Inscrivez-vous.</Link>
-            </p>
-          </Form.Text>
+          <div className="auth-links">
+            <Link to="/forgot-password">Mot de passe oublié ?</Link>
+            <Link to="/register">Créer un compte</Link>
+          </div>
         </div>
       </div>
       <ToastContainer />

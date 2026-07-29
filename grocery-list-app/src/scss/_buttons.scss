@@ -34,6 +34,12 @@
   flex-shrink: 0;
 }
 
+// Boutons primaires un peu plus hauts (hors petits boutons "sm")
+.btn-primary:not(.btn-sm),
+.btn-success:not(.btn-sm) {
+  --bs-btn-padding-y: 0.6rem;
+}
+
 // Bouton "danger" en outline discret (actions destructives)
 .btn-outline-danger {
   --bs-btn-color: var(--danger);

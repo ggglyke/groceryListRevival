@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { ListGroup, Dropdown, Form } from "react-bootstrap";
-import { BsExclamationTriangle } from "react-icons/bs";
-import { FaEllipsisV } from "react-icons/fa";
+import { ListGroup, Form } from "react-bootstrap";
+import { FiEdit3, FiX } from "react-icons/fi";
 
 export default function ProductItem({
   product,
@@ -67,29 +66,25 @@ export default function ProductItem({
               </span>
             </div>
           </div>
-          <div className="edit">
-            <Dropdown>
-              <Dropdown.Toggle
-                variant="outline-secondary"
-                id="dropdown-basic"
-                aria-label="Actions du produit"
-              >
-                <FaEllipsisV />
-              </Dropdown.Toggle>
-
-              <Dropdown.Menu>
-                <Dropdown.Item onClick={() => onEdit(product)}>
-                  Modifier
-                </Dropdown.Item>
-                <Dropdown.Divider />
-                <Dropdown.Item onClick={handleDelete}>
-                  <div className="text-danger d-flex align-items-center">
-                    <BsExclamationTriangle className="me-1" />
-                    Supprimer
-                  </div>
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
+          <div className="item-actions">
+            <button
+              type="button"
+              className="item-action"
+              onClick={() => onEdit(product)}
+              aria-label="Modifier le produit"
+              title="Modifier"
+            >
+              <FiEdit3 />
+            </button>
+            <button
+              type="button"
+              className="item-action item-action--danger"
+              onClick={handleDelete}
+              aria-label="Supprimer le produit"
+              title="Supprimer"
+            >
+              <FiX />
+            </button>
           </div>
         </>
       ) : (

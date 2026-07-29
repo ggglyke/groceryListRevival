@@ -3,7 +3,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import Moment from "react-moment";
+import moment from "moment";
+import "moment/locale/fr";
 import { FaChevronRight } from "react-icons/fa";
+
+moment.locale("fr");
 
 export default function ListItem({ list }) {
   const count = (list.products.length || 0) + (list.customProducts.length || 0);
@@ -24,11 +28,9 @@ export default function ListItem({ list }) {
       <div className="list-card__main">
         <h3 className="list-card__name">{list.title}</h3>
         <div className="list-card__sub">
-          <span className="list-card__badge">
-            {isCourses ? "Courses" : "Simple"}
+          <span>
+            Modifiée <Moment fromNow>{list.updatedAt}</Moment>
           </span>
-          <span className="list-card__dot">·</span>
-          Modifiée le <Moment format="DD/MM/YYYY">{list.updatedAt}</Moment>
         </div>
       </div>
       <span className="list-card__count">

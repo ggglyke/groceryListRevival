@@ -3,12 +3,12 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
+import { FaRegTrashAlt } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import UserDataService from "../services/user.service";
 import PasswordInput from "./reusable/PasswordInput";
 import PasswordRules from "./reusable/PasswordRules";
 import extractPasswordError from "../utils/extractPasswordError";
-import AlertModal from "./ui/AlertModal";
 import "../scss/login-register.scss";
 
 export default function Account() {
@@ -20,7 +20,7 @@ export default function Account() {
     newPassword: "",
   });
   const [submitting, setSubmitting] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   const generateError = (err) => toast.error(err, { position: "top-right" });
@@ -67,6 +67,7 @@ export default function Account() {
   };
 
   const handleDeleteAccount = async () => {
+    if (deleteConfirm !== "SUPPRIMER") return;
     setDeleting(true);
     try {
       await UserDataService.deleteMyAccount();
@@ -77,24 +78,20 @@ export default function Account() {
       generateError("Erreur lors de la suppression du compte, réessayez");
     } finally {
       setDeleting(false);
-      setShowDeleteModal(false);
     }
   };
 
   return (
-    <div className="container ">
-      <div className="row d-flex justify-content-center ">
-        <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-5 py-4 d-flex flex-column">
-          <div className="img-container">
-            <img src="./logo192.png" alt="" />
-          </div>
-          <h2 className="mt-4 mb-2 text-center">Mon compte</h2>
+    <div className="container">
+      <div className="row d-flex justify-content-center">
+        <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-4 px-md-5 py-4 d-flex flex-column">
+          <h2 className="mb-1">Mon compte</h2>
           {user?.username && (
-            <p className="text-center text-muted mb-4">{user.username}</p>
+            <p className="account-username mb-4">{user.username}</p>
           )}
 
           <Form onSubmit={handleChangePassword}>
-            <h5 className="mb-3">Changer le mot de passe</h5>
+            <div className="section-title">Changer de mot de passe</div>
             <Form.Group controlId="currentPassword" className="mb-3">
               <Form.Label>
                 Mot de passe actuel <span className="text-danger">*</span>
@@ -103,6 +100,7 @@ export default function Account() {
                 controlId="currentPassword"
                 placeholder="Mot de passe actuel"
                 name="currentPassword"
+                autoComplete="current-password"
                 value={values.currentPassword}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })
@@ -117,6 +115,7 @@ export default function Account() {
                 controlId="newPassword"
                 placeholder="Nouveau mot de passe"
                 name="newPassword"
+                autoComplete="new-password"
                 value={values.newPassword}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })
@@ -128,39 +127,42 @@ export default function Account() {
               <Button
                 variant="primary"
                 type="submit"
-                className="my-4"
+                className="mt-3 mb-2"
                 disabled={submitting}
               >
-                Changer le mot de passe
+                Mettre à jour le mot de passe
               </Button>
             </div>
           </Form>
 
-          <hr className="my-3" />
+          <hr className="my-4" />
 
-          <h5 className="mb-3 text-danger">Zone de danger</h5>
-          <div className="d-grid gap-2">
+          <div className="danger-zone">
+            <h4>Supprimer mon compte</h4>
+            <p>
+              Cette action est définitive. Vos listes, produits, rayons et
+              magasins seront supprimés. Pour confirmer, tapez{" "}
+              <b>SUPPRIMER</b> ci-dessous.
+            </p>
+            <Form.Control
+              type="text"
+              value={deleteConfirm}
+              onChange={(e) => setDeleteConfirm(e.target.value)}
+              placeholder="SUPPRIMER"
+              autoComplete="off"
+              aria-label="Tapez SUPPRIMER pour confirmer"
+            />
             <Button
               variant="outline-danger"
-              onClick={() => setShowDeleteModal(true)}
-              disabled={deleting}
+              onClick={handleDeleteAccount}
+              disabled={deleting || deleteConfirm !== "SUPPRIMER"}
             >
+              <FaRegTrashAlt className="me-2" />
               Supprimer mon compte
             </Button>
           </div>
         </div>
       </div>
-
-      <AlertModal
-        show={showDeleteModal}
-        title="Supprimer mon compte"
-        message="Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible et supprimera aussi toutes vos listes, produits, magasins et rayons."
-        confirmButtonText="Oui, supprimer mon compte"
-        variant="danger"
-        requireText="SUPPRIMER"
-        onClose={() => setShowDeleteModal(false)}
-        onConfirm={handleDeleteAccount}
-      />
 
       <ToastContainer />
     </div>

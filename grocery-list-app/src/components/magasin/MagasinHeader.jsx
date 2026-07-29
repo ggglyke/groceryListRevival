@@ -13,9 +13,16 @@ export default function MagasinHeader({
 
   const handleSubmitTitle = async (e) => {
     e.preventDefault();
-    if (!titleValue.trim()) return;
+    const trimmed = titleValue.trim();
+    if (!trimmed) return;
 
-    const result = await updateMagasinTitle(titleValue);
+    // Nom inchangé : on ferme sans toast
+    if (trimmed === (magasin?.title || "")) {
+      setEditingTitle(false);
+      return;
+    }
+
+    const result = await updateMagasinTitle(trimmed);
     if (result?.success) {
       setEditingTitle(false);
     }

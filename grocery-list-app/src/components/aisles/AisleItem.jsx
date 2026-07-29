@@ -1,8 +1,6 @@
 import React from "react";
-import { ListGroup, Dropdown, Form } from "react-bootstrap";
-import { BsExclamationTriangle } from "react-icons/bs";
-import { FaEllipsisV } from "react-icons/fa";
-import TooltipComponent from "../reusable/tooltip.component";
+import { ListGroup, Form } from "react-bootstrap";
+import { FiEdit3, FiX } from "react-icons/fi";
 
 export default function AisleItem({
   aisle,
@@ -43,45 +41,38 @@ export default function AisleItem({
       {!isEditing ? (
         <>
           {/* Mode normal - affichage du titre */}
-          <div>
-            {aisle.title}
-            <br />
+          <div className="d-flex align-items-center gap-2">
+            <span>{aisle.title}</span>
             {aisle.isDefault && (
-              <span className="text-small text-muted">Rayon par défaut</span>
+              <span className="aisle-badge">Par défaut</span>
             )}
           </div>
 
-          <div className="edit">
-            <Dropdown>
-              <Dropdown.Toggle
-                variant="outline-secondary"
-                id="dropdown-basic"
-                aria-label="Actions du rayon"
+          <div className="item-actions">
+            <button
+              type="button"
+              className="item-action"
+              onClick={handleEdit}
+              aria-label="Renommer le rayon"
+              title={
+                aisle.isDefault
+                  ? "Renommer (le rayon par défaut ne peut pas être supprimé)"
+                  : "Renommer"
+              }
+            >
+              <FiEdit3 />
+            </button>
+            {!aisle.isDefault && (
+              <button
+                type="button"
+                className="item-action item-action--danger"
+                onClick={handleDelete}
+                aria-label="Supprimer le rayon"
+                title="Supprimer"
               >
-                <FaEllipsisV />
-              </Dropdown.Toggle>
-
-              <Dropdown.Menu>
-                <Dropdown.Item onClick={handleEdit}>
-                  Renommer
-                  {aisle.isDefault && (
-                    <TooltipComponent text="vous pouvez uniquement renommer le rayon par défaut, pas le supprimer" />
-                  )}
-                </Dropdown.Item>
-
-                {!aisle.isDefault && (
-                  <>
-                    <Dropdown.Divider />
-                    <Dropdown.Item onClick={handleDelete}>
-                      <div className="text-danger d-flex align-items-center">
-                        <BsExclamationTriangle className="me-1" />
-                        Supprimer
-                      </div>
-                    </Dropdown.Item>
-                  </>
-                )}
-              </Dropdown.Menu>
-            </Dropdown>
+                <FiX />
+              </button>
+            )}
           </div>
         </>
       ) : (

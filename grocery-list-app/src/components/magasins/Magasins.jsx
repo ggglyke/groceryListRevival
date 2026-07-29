@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+import { FaPlus } from "react-icons/fa";
+
 import useMagasins from "./useMagasins";
 import MagasinItem from "./MagasinItem";
 import EmptyMagasins from "./EmptyMagasins";
@@ -23,7 +25,7 @@ export default function Magasins({ userId }) {
           error={error}
           headerActions={
             <button onClick={createMagasin} className="btn btn-primary">
-              Ajouter un magasin
+              <FaPlus /> Ajouter un magasin
             </button>
           }
         >

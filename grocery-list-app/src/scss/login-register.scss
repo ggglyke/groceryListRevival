@@ -35,6 +35,79 @@
   }
 }
 
+// --- Écrans d'authentification ---
+.form-container h2 {
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.form-subtitle {
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+// Liens sous le formulaire (mot de passe oublié / créer un compte)
+.auth-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 18px;
+
+  a {
+    color: var(--hunter-green);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.account-username {
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+.section-title {
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--hunter-green);
+  margin: 0 0 14px;
+}
+
+.danger-zone {
+  border: 1px solid #eccdc6;
+  background: var(--danger-soft);
+  border-radius: 16px;
+  padding: 16px 18px;
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: .85rem;
+    color: #8a5346;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .form-control {
+    margin-bottom: 11px;
+    border-color: #eccdc6;
+
+    &:focus {
+      border-color: var(--danger);
+      box-shadow: none;
+    }
+  }
+}
+
 // Bouton œil afficher / masquer le mot de passe
 .password-toggle-btn {
   border-color: var(--line);

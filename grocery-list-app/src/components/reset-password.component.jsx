@@ -75,20 +75,19 @@ export default function ResetPassword() {
   return (
     <div className="container ">
       <div className="row d-flex justify-content-center ">
-        <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-5 py-4 d-flex flex-column">
-          <div className="img-container">
-            <img src="./logo192.png" alt="" />
-          </div>
-          <h2 className="mt-4 mb-5 text-center">Réinitialiser le mot de passe</h2>
+        <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-4 px-md-5 py-4 d-flex flex-column">
+          <h2 className="mt-2 mb-1 text-center">Nouveau mot de passe</h2>
+          <p className="form-subtitle text-center mb-4">
+            Choisissez un nouveau mot de passe
+          </p>
           <Form onSubmit={handleSubmit}>
             <Form.Group controlId="password" className="mb-3">
-              <Form.Label>
-                Nouveau mot de passe <span className="text-danger">*</span>
-              </Form.Label>
+              <Form.Label>Nouveau mot de passe</Form.Label>
               <PasswordInput
                 controlId="password"
                 placeholder="Nouveau mot de passe"
                 name="password"
+                autoComplete="new-password"
                 value={values.password}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })
@@ -96,13 +95,12 @@ export default function ResetPassword() {
               />
             </Form.Group>
             <Form.Group controlId="confirmPassword">
-              <Form.Label>
-                Confirmer le mot de passe <span className="text-danger">*</span>
-              </Form.Label>
+              <Form.Label>Confirmer le mot de passe</Form.Label>
               <PasswordInput
                 controlId="confirmPassword"
                 placeholder="Confirmer le mot de passe"
                 name="confirmPassword"
+                autoComplete="new-password"
                 value={values.confirmPassword}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })
@@ -114,18 +112,16 @@ export default function ResetPassword() {
               <Button
                 variant="primary"
                 type="submit"
-                className="my-4"
+                className="mt-3 mb-2"
                 disabled={submitting}
               >
                 Réinitialiser le mot de passe
               </Button>
             </div>
           </Form>
-          <Form.Text muted>
-            <p className="mt-2 text-center">
-              <Link to="/login">Retour à la connexion</Link>
-            </p>
-          </Form.Text>
+          <div className="auth-links">
+            <Link to="/login">Retour à la connexion</Link>
+          </div>
         </div>
       </div>
       <ToastContainer />

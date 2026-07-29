@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Form } from "react-bootstrap";
-import { FaPen, FaTimes, FaCheck, FaLink } from "react-icons/fa";
+import { FaCheck, FaLink } from "react-icons/fa";
+import { FiEdit3, FiX } from "react-icons/fi";
 
 // Extrait le domaine (sans "www.") d'une URL pour l'affichage
 const formatLink = (url) => {
@@ -151,17 +152,27 @@ export default function ProductItem({
               className="btn btn-outline-secondary btn-sm"
               onClick={handleCancelEdit}
             >
-              <FaTimes />
+              <FiX />
             </button>
           </div>
         </Form>
       ) : (
         <>
           <div
-            className="d-flex align-items-center flex-grow-1"
+            className="d-flex align-items-center flex-grow-1 product-clickable"
             style={{ minWidth: 0 }}
+            onClick={handleCheck}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isChecked}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleCheck();
+              }
+            }}
           >
-            <div className="check-area d-flex" onClick={handleCheck}>
+            <div className="check-area d-flex">
               <div className="tick"></div>
             </div>
             <div className="d-flex flex-column" style={{ minWidth: 0 }}>
@@ -193,10 +204,10 @@ export default function ProductItem({
           </div>
           <div className="d-flex align-items-center">
             <div className="icon-container edit" onClick={handleEdit}>
-              <FaPen />
+              <FiEdit3 />
             </div>
             <div className="icon-container delete" onClick={handleDelete}>
-              <FaTimes />
+              <FiX />
             </div>
           </div>
         </>

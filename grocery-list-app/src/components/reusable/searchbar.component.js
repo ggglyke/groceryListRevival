@@ -2,6 +2,8 @@ import React, { Component } from "react";
 import Form from "react-bootstrap/Form";
 import Badge from "react-bootstrap/Badge";
 import Button from "react-bootstrap/Button";
+import InputGroup from "react-bootstrap/InputGroup";
+import { FaSearch } from "react-icons/fa";
 
 export default class SearchBar extends Component {
   constructor(props) {
@@ -110,14 +112,19 @@ export default class SearchBar extends Component {
               <Form.Label className="mb-2 fw-bold">
                 Ajouter un produit à la liste :
               </Form.Label>
-              <Form.Control
-                type="text"
-                placeholder={placeholder}
-                value={!this.state.emptyPrompt ? productName : ""}
-                onChange={this.handleChangeFilter}
-                onBlur={this.handleFocusBlur}
-                onFocus={this.handleFocusBlur}
-              />
+              <InputGroup className="product-search">
+                <InputGroup.Text>
+                  <FaSearch />
+                </InputGroup.Text>
+                <Form.Control
+                  type="text"
+                  placeholder={placeholder}
+                  value={!this.state.emptyPrompt ? productName : ""}
+                  onChange={this.handleChangeFilter}
+                  onBlur={this.handleFocusBlur}
+                  onFocus={this.handleFocusBlur}
+                />
+              </InputGroup>
             </Form.Group>
           </Form>
         </div>

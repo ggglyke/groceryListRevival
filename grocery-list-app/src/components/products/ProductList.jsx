@@ -97,20 +97,22 @@ export default function ProductList({
           />
         ))}
       </ListGroup>
-      <button
-        className="btn mt-4 btn-outline-danger"
-        onClick={() => {
-          if (
-            window.confirm(
-              "Mer il é fou ! Voulez-vous vraiment supprimer tous les produits ?"
-            )
-          ) {
-            deleteAllProducts();
-          }
-        }}
-      >
-        Supprimer tous les produits
-      </button>
+      <div className="d-flex justify-content-end mt-4">
+        <button
+          className="btn btn-outline-danger"
+          onClick={() => {
+            if (
+              window.confirm(
+                "Mer il é fou ! Voulez-vous vraiment supprimer tous les produits ?"
+              )
+            ) {
+              deleteAllProducts();
+            }
+          }}
+        >
+          Supprimer tous les produits
+        </button>
+      </div>
     </>
   );
 }

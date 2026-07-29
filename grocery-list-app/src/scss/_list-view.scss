@@ -167,7 +167,13 @@
 .list-group .list-group-item.product {
   align-items: flex-start !important;
   border: none !important;
-  border-radius: 0;
+  border-radius: 12px;
+  transition: background-color .14s;
+
+  // Zone cliquable (nom + case) pour cocher toute la ligne
+  .product-clickable {
+    cursor: pointer;
+  }
 
   // Case à cocher : carré arrondi vert
   .check-area .tick {
@@ -191,6 +197,21 @@
   }
 
   .check-area:hover .tick::after {
+    color: var(--sage-green) !important;
+  }
+
+  // Aperçu de la coche au survol de toute la zone cliquable (si non coché)
+  &:not(.checked) .product-clickable:hover .tick::after {
+    content: "\2713";
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    font-weight: bold; // identique au survol de la case (main.scss)
     color: var(--sage-green) !important;
   }
 
@@ -225,5 +246,17 @@
 @media (hover: none) {
   .list-group .list-group-item.product .icon-container {
     opacity: .6 !important;
+  }
+}
+
+// Fond au survol de la ligne (desktop / pointeur fin)
+@media (hover: hover) {
+  .list-group .list-group-item.product:hover {
+    background-color: #f3f8ef;
+  }
+  // Produits cochés (panier) : leur fond transparent !important est plus
+  // spécifique, on ajoute donc une règle de survol dédiée.
+  .list-group .list-group-item.product.checked:hover {
+    background-color: #f3f8ef !important;
   }
 }

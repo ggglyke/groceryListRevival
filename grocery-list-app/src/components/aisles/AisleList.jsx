@@ -14,8 +14,6 @@ export default function AisleList({
 }) {
   return (
     <>
-      <h5 className="mt-4">Tous les rayons</h5>
-
       <ListGroup>
         {aisles.map((aisle) => (
           <AisleItem
@@ -31,20 +29,22 @@ export default function AisleList({
         ))}
       </ListGroup>
 
-      <button
-        className="btn mt-4 btn-outline-danger"
-        onClick={() => {
-          if (
-            window.confirm(
-              "Mer il é fou ! Voulez-vous vraiment supprimer tous les rayons ?"
-            )
-          ) {
-            deleteAllAisles();
-          }
-        }}
-      >
-        Supprimer tous les rayons
-      </button>
+      <div className="d-flex justify-content-end mt-4">
+        <button
+          className="btn btn-outline-danger"
+          onClick={() => {
+            if (
+              window.confirm(
+                "Mer il é fou ! Voulez-vous vraiment supprimer tous les rayons ?"
+              )
+            ) {
+              deleteAllAisles();
+            }
+          }}
+        >
+          Supprimer tous les rayons
+        </button>
+      </div>
     </>
   );
 }

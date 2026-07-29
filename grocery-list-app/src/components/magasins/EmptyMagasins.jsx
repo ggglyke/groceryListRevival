@@ -1,4 +1,5 @@
 import React from "react";
+import { FaPlus } from "react-icons/fa";
 
 import EmptyState from "../ui/EmptyState";
 
@@ -12,7 +13,7 @@ export default function EmptyMagasins({ createMagasin }) {
           <h1 className="mt-5">C'est bien vide par ici.</h1>
           <p>Et si on commençait par...</p>
           <button onClick={createMagasin} className="btn btn-primary">
-            Ajouter un magasin
+            <FaPlus /> Ajouter un magasin
           </button>
         </div>
       </div>

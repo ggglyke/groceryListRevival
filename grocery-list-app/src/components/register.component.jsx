@@ -72,89 +72,84 @@ export default function Register() {
   };
 
   return (
-    <div className="container ">
-      <div className="row d-flex justify-content-center ">
-        <div className="col-sm-12 col-md-8 col-lg-6 mt-5 form-container px-5 py-4 d-flex flex-column">
-          <div className="img-container">
-            <img src="./logo192.png" alt="" />
-          </div>
-          <h2 className="mt-4 mb-5 text-center">
-            Compte créé ! Vérifiez vos emails
-          </h2>
+    <div className="container">
+      <div className="row d-flex justify-content-center">
+        <div className="col-sm-12 col-md-8 col-lg-6 mt-3 form-container px-4 px-md-5 py-4 d-flex flex-column">
           {registered ? (
-            <p className="text-center">
-              Vérifiez votre boîte mail puis cliquez sur le lien pour activer
-              votre compte.
-              <br />
-              Puis <Link to="/login">connectez-vous</Link>.
-            </p>
+            <>
+              <h2 className="mt-2 mb-2 text-center">Compte créé !</h2>
+              <p className="text-center mb-0">
+                Vérifiez votre boîte mail puis cliquez sur le lien pour activer
+                votre compte, puis <Link to="/login">connectez-vous</Link>.
+              </p>
+            </>
           ) : (
-            <Form onSubmit={(e) => handleSubmit(e)}>
-              <Form.Group controlId="username" className="mb-3">
-                <Form.Label>
-                  Nom d'utilisateur, pseudo, prénom...{" "}
-                  <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  placeholder="Ex: tintin72"
-                  name="username"
-                  onChange={(e) =>
-                    setUserData({
-                      ...userData,
-                      [e.target.name]: e.target.value,
-                    })
-                  }
-                />
-              </Form.Group>
-              <Form.Group controlId="email" className="mb-3">
-                <Form.Label>
-                  Adresse email <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control
-                  required
-                  type="email"
-                  placeholder="Ex: philippe@grues-passion.fr"
-                  name="email"
-                  onChange={(e) =>
-                    setUserData({
-                      ...userData,
-                      [e.target.name]: e.target.value,
-                    })
-                  }
-                />
-              </Form.Group>
-              <Form.Group controlId="password">
-                <Form.Label>
-                  Mot de passe <span className="text-danger">*</span>
-                </Form.Label>
-                <PasswordInput
-                  required
-                  controlId="password"
-                  placeholder="Mot de passe"
-                  name="password"
-                  value={userData.password}
-                  onChange={(e) =>
-                    setUserData({
-                      ...userData,
-                      [e.target.name]: e.target.value,
-                    })
-                  }
-                />
-                <PasswordRules password={userData.password} />
-              </Form.Group>
-              <div className="d-grid gap-2">
-                <Button variant="primary" type="submit" className="my-4">
-                  Créer un compte
-                </Button>
+            <>
+              <h2 className="mt-2 mb-1 text-center">Créer un compte</h2>
+              <p className="form-subtitle text-center mb-4">
+                Rejoignez GroceryList
+              </p>
+              <Form onSubmit={(e) => handleSubmit(e)}>
+                <Form.Group controlId="username" className="mb-3">
+                  <Form.Label>Nom d'utilisateur</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    placeholder="Pseudo, prénom…"
+                    name="username"
+                    autoComplete="username"
+                    onChange={(e) =>
+                      setUserData({
+                        ...userData,
+                        [e.target.name]: e.target.value,
+                      })
+                    }
+                  />
+                </Form.Group>
+                <Form.Group controlId="email" className="mb-3">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control
+                    required
+                    type="email"
+                    placeholder="vous@exemple.com"
+                    name="email"
+                    autoComplete="email"
+                    onChange={(e) =>
+                      setUserData({
+                        ...userData,
+                        [e.target.name]: e.target.value,
+                      })
+                    }
+                  />
+                </Form.Group>
+                <Form.Group controlId="password">
+                  <Form.Label>Mot de passe</Form.Label>
+                  <PasswordInput
+                    required
+                    controlId="password"
+                    placeholder="Mot de passe"
+                    name="password"
+                    autoComplete="new-password"
+                    value={userData.password}
+                    onChange={(e) =>
+                      setUserData({
+                        ...userData,
+                        [e.target.name]: e.target.value,
+                      })
+                    }
+                  />
+                  <PasswordRules password={userData.password} />
+                </Form.Group>
+                <div className="d-grid gap-2">
+                  <Button variant="primary" type="submit" className="mt-3 mb-2">
+                    Créer un compte
+                  </Button>
+                </div>
+              </Form>
+              <div className="auth-links">
+                <Link to="/login">J'ai déjà un compte</Link>
               </div>
-              <Form.Text muted>
-                <p className="text-center mt-2">
-                  Déjà un compte ? <Link to="/login">Connectez-vous.</Link>
-                </p>
-              </Form.Text>
-            </Form>
+            </>
           )}
         </div>
       </div>
