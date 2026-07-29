@@ -1,17 +1,22 @@
 @import "../../node_modules/bootstrap/scss/functions";
+@import "theme"; // applique la palette (sinon $primary = bleu Bootstrap par défaut)
 @import "../../node_modules/bootstrap/scss/variables";
 @import "../../node_modules/bootstrap/scss/mixins";
 
-body {
-  background-color: #f5f5f5;
-}
+// Le fond de page est géré globalement (src/scss/_globals.scss) — on ne le
+// surcharge plus ici, pour rester cohérent avec le reste de l'app.
 
 .form-container {
   background-color: #fff;
-  border-radius: 6px;
-  border-top: 8px solid $primary;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
-    rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+  border-radius: 18px;
+  border-top: 5px solid $primary;
+  background-clip: padding-box;
+  box-shadow: 0 1px 2px rgba(36, 53, 40, .05), 0 12px 34px rgba(56, 102, 65, .12);
+
+  h2 {
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
 }
 
 .img-container {
@@ -22,7 +27,6 @@ body {
   img {
     object-fit: cover;
     width: 54px;
-    object-fit: cover;
   }
 
   &--plain {
@@ -31,15 +35,17 @@ body {
   }
 }
 
+// Bouton œil afficher / masquer le mot de passe
 .password-toggle-btn {
-  border-color: #ced4da;
-  color: #6c757d;
+  border-color: var(--line);
+  color: var(--ink-soft);
+  background: #fff;
 
   &:hover,
   &:focus,
   &:active {
-    border-color: #ced4da;
-    background-color: transparent;
-    color: #6c757d;
+    border-color: var(--line);
+    background-color: var(--vanilla-cream);
+    color: var(--hunter-green);
   }
 }

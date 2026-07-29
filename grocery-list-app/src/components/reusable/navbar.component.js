@@ -84,7 +84,6 @@ export default function SiteNavbar() {
             </Badge>
             {authenticated && user && (
               <DropdownButton
-                data-bs-theme="dark"
                 variant="outline-secondary"
                 title={`Salut ${user.username || 'utilisateur'} !`}
               >

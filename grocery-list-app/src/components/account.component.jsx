@@ -157,6 +157,7 @@ export default function Account() {
         message="Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible et supprimera aussi toutes vos listes, produits, magasins et rayons."
         confirmButtonText="Oui, supprimer mon compte"
         variant="danger"
+        requireText="SUPPRIMER"
         onClose={() => setShowDeleteModal(false)}
         onConfirm={handleDeleteAccount}
       />

@@ -5,13 +5,15 @@
 .btn-primary,
 .btn-success {
   background-image: linear-gradient(120deg, var(--sage-green), var(--hunter-green));
-  border-color: transparent;
+  border: none;                 // évite le débordement du dégradé aux coins
+  background-clip: padding-box;
   box-shadow: var(--shadow-btn);
   font-weight: 600;
   color: #fff !important; // Bootstrap choisit sinon un texte noir sur le vert
 
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 
   &:hover,

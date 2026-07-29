@@ -11,6 +11,7 @@ export default function PasswordInput({
   value,
   onChange,
   required,
+  autoComplete,
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -24,6 +25,7 @@ export default function PasswordInput({
         name={name}
         value={value}
         onChange={onChange}
+        autoComplete={autoComplete}
       />
       <Button
         variant="outline-secondary"

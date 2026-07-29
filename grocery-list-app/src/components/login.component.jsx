@@ -125,6 +125,7 @@ export default function Login() {
                 type="email"
                 placeholder="Ex: philippe@grues-passion.fr"
                 name="email"
+                autoComplete="email"
                 values={values.email}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })
@@ -139,6 +140,7 @@ export default function Login() {
                 controlId="password"
                 placeholder="Mot de passe"
                 name="password"
+                autoComplete="current-password"
                 value={values.password}
                 onChange={(e) =>
                   setValues({ ...values, [e.target.name]: e.target.value })

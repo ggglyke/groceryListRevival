@@ -17,7 +17,7 @@ export default function PasswordRules({ password = "" }) {
   const untouched = password.length === 0;
 
   return (
-    <div className="password-rules mb-1">
+    <div className="password-rules mb-1" aria-live="polite">
       <p className="password-rules__intro mb-1">Le mot de passe doit contenir :</p>
       <ul className="password-rules__list list-unstyled mb-0">
         {RULES.map(({ label, test }) => {
