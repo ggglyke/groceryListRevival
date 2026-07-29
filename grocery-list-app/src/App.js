@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-import "bootstrap/dist/css/bootstrap.min.css";
+// Bootstrap est fourni via la chaîne SCSS (src/scss/main.scss) pour permettre
+// la personnalisation des variables. On n'importe donc PAS le CSS compilé ici
+// (il écraserait les surcharges de thème).
 import "react-toastify/dist/ReactToastify.css";
 
 import { useAuth } from "./context/AuthContext";
