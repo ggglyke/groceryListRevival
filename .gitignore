@@ -10,3 +10,7 @@
 /grocery-list-app/front.zip
 /grocery-list-app/build
 /backups
+
+# Réglages Claude Code : propres à chaque poste (chemins locaux, accès serveur)
+.claude/settings.local.json
+.claude/settings.json
