@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GroceryList — Maquette design moderne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --ink:#0f172a;
+    --ink-soft:#64748b;
+    --ink-faint:#94a3b8;
+    --brand:#10b981;         /* emerald */
+    --brand-deep:#059669;
+    --brand-soft:#ecfdf5;
+    --violet:#6366f1;
+    --violet-soft:#eef2ff;
+    --amber:#f59e0b;
+    --rose:#f43f5e;
+    --line:#eef1f6;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+    --shadow-lg:0 12px 40px rgba(16,185,129,.16);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, #e0fbf1 0%, transparent 55%),
+      radial-gradient(900px 500px at -10% 10%, #eef2ff 0%, transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:32px 20px 60px;
+    min-height:100vh;
+  }
+  .intro{max-width:1120px;margin:0 auto 26px;text-align:center}
+  .intro .pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+    padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-soft);box-shadow:var(--shadow)}
+  .intro h1{font-size:28px;font-weight:800;margin:16px 0 6px;letter-spacing:-.02em}
+  .intro p{color:var(--ink-soft);font-size:14.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+
+  .stage{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  @media(max-width:940px){.stage{grid-template-columns:1fr}}
+
+  .screen{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;border:1px solid #fff}
+  .screen-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);
+    margin:0 0 12px 6px;display:flex;align-items:center;gap:8px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+    background:linear-gradient(120deg,#10b981,#059669 60%,#0ea5a4);color:#fff}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .brand .logo{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);
+    display:grid;place-items:center;font-size:17px}
+  .nav{display:flex;gap:4px}
+  .nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;text-decoration:none}
+  .nav a.active{background:rgba(255,255,255,.22);color:#fff}
+  .avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .status{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+  .status .dot{background:#bbf7d0;box-shadow:0 0 0 3px rgba(187,247,208,.3)}
+
+  .body{padding:22px 20px 26px}
+
+  /* ---------- Screen 1 : lists ---------- */
+  .head-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .head-row h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .btn-primary{background:linear-gradient(120deg,#10b981,#059669);color:#fff;border:none;font-weight:700;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow-lg);display:inline-flex;align-items:center;gap:8px}
+  .cards{display:flex;flex-direction:column;gap:12px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;
+    transition:.18s;background:var(--surface);cursor:pointer;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#dcfce7}
+  .card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+  .icon.groc{background:var(--brand-soft)}
+  .icon.simple{background:var(--violet-soft)}
+  .card .meta{flex:1;min-width:0}
+  .card .meta h3{font-size:15.5px;font-weight:700;margin-bottom:4px}
+  .card .sub{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .badge.groc{background:var(--brand-soft);color:var(--brand-deep)}
+  .badge.simple{background:var(--violet-soft);color:var(--violet)}
+  .count-chip{background:#f1f5f9;color:var(--ink-soft);font-weight:700;font-size:12px;padding:6px 11px;border-radius:10px;white-space:nowrap}
+  .progress{height:6px;border-radius:999px;background:#eef2f7;margin-top:9px;overflow:hidden}
+  .progress > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399)}
+
+  /* ---------- Screen 2 : open list ---------- */
+  .list-hero{background:linear-gradient(135deg,#ecfdf5,#eef2ff);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;
+    display:flex;align-items:center;justify-content:space-between}
+  .list-hero h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .list-hero .store{font-size:12.5px;color:var(--brand-deep);font-weight:600;margin-top:3px;display:flex;align-items:center;gap:6px}
+  .gear{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;border:1px solid var(--line);cursor:pointer;font-size:16px}
+  .search{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:16px}
+  .search input{border:none;background:none;outline:none;font-size:14px;flex:1;font-family:inherit;color:var(--ink)}
+  .search input::placeholder{color:var(--ink-faint)}
+  .search .k{font-size:17px;color:var(--brand)}
+
+  .aisle{margin-bottom:16px}
+  .aisle-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);
+    display:flex;align-items:center;gap:8px;margin:4px 2px 9px}
+  .aisle-name .line{flex:1;height:1px;background:var(--line)}
+  .prod{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:14px;transition:.15s}
+  .prod:hover{background:#f8fafc}
+  .check{width:24px;height:24px;border-radius:8px;border:2px solid #d1d9e6;flex-shrink:0;cursor:pointer;transition:.15s;position:relative}
+  .check.on{background:var(--brand);border-color:var(--brand)}
+  .check.on::after{content:"✓";color:#fff;font-size:14px;font-weight:800;position:absolute;inset:0;display:grid;place-items:center}
+  .prod .name{flex:1;font-size:14.5px;font-weight:500}
+  .prod.done .name{text-decoration:line-through;color:var(--ink-faint)}
+  .prod .price{font-size:12.5px;font-weight:700;color:var(--ink-soft);background:#f1f5f9;padding:3px 9px;border-radius:8px}
+  .prod .lnk{font-size:14px;color:var(--violet);opacity:.7}
+
+  .tabs{display:flex;gap:6px;background:#f1f5f9;padding:5px;border-radius:14px;margin:20px 0 14px}
+  .tabs button{flex:1;border:none;background:none;font-family:inherit;font-weight:700;font-size:13px;color:var(--ink-soft);
+    padding:9px;border-radius:10px;cursor:pointer}
+  .tabs button.active{background:#fff;color:var(--brand-deep);box-shadow:var(--shadow)}
+  .sugg{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px dashed #cbd5e1;background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--ink-soft);
+    cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+  .chip .plus{color:var(--brand);font-weight:800}
+
+  .celebrate{margin-top:16px;background:linear-gradient(120deg,#fef3c7,#fde68a);border-radius:16px;padding:13px 16px;
+    display:flex;align-items:center;gap:12px;font-weight:700;font-size:13.5px;color:#92400e}
+  .celebrate .em{font-size:22px}
+
+  .foot{max-width:1120px;margin:34px auto 0;text-align:center;color:var(--ink-faint);font-size:12.5px}
+  .swatches{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink-soft)}
+  .sw i{width:34px;height:34px;border-radius:11px;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+
+  <div class="intro">
+    <span class="pill"><span class="dot"></span> Maquette — direction "moderne coloré"</span>
+    <h1>GroceryList, version moderne</h1>
+    <p>Deux écrans clés pour valider la direction avant de toucher au code React.</p>
+  </div>
+
+  <div class="stage">
+
+    <!-- ============ SCREEN 1 : Mes listes ============ -->
+    <div>
+      <p class="screen-label">Écran 1 · Mes listes</p>
+      <div class="screen">
+        <div class="topbar">
+          <div class="brand"><span class="logo">🛒</span> GroceryList</div>
+          <div class="nav">
+            <a class="active" href="#">Listes</a>
+            <a href="#">Produits</a>
+            <a href="#">Rayons</a>
+            <a href="#">Magasins</a>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="status"><span class="dot"></span> Serveur OK</span>
+            <span class="avatar">P</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="head-row">
+            <h2>Mes listes</h2>
+            <button class="btn-primary">＋ Créer une liste</button>
+          </div>
+          <div class="cards">
+
+            <div class="card">
+              <div class="icon groc">🥕</div>
+              <div class="meta">
+                <h3>Courses de la semaine</h3>
+                <div class="sub"><span class="badge groc">Courses</span> · Carrefour · modifié il y a 2h</div>
+                <div class="progress"><i style="width:65%"></i></div>
+              </div>
+              <div class="count-chip">13&nbsp;/&nbsp;20</div>
+            </div>
+
+            <div class="card">
+              <div class="icon simple">✅</div>
+              <div class="meta">
+                <h3>Choses à faire</h3>
+                <div class="sub"><span class="badge simple">Simple</span> · modifié hier</div>
+                <div class="progress"><i style="width:40%"></i></div>
+              </div>
+              <div class="count-chip">2&nbsp;/&nbsp;5</div>
+            </div>
+
+            <div class="card">
+              <div class="icon groc">🎉</div>
+              <div class="meta">
+                <h3>Apéro samedi</h3>
+                <div class="sub"><span class="badge groc">Courses</span> · Biocoop · modifié il y a 3j</div>
+                <div class="progress"><i style="width:100%"></i></div>
+              </div>
+              <div class="count-chip">8&nbsp;/&nbsp;8</div>
+            </div>
+
+            <div class="card">
+              <div class="icon simple">🎁</div>
+              <div class="meta">
+                <h3>Idées cadeaux Noël</h3>
+                <div class="sub"><span class="badge simple">Simple</span> · modifié il y a 1 sem.</div>
+                <div class="progress"><i style="width:15%"></i></div>
+              </div>
+              <div class="count-chip">1&nbsp;/&nbsp;7</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 2 : Liste ouverte ============ -->
+    <div>
+      <p class="screen-label">Écran 2 · Liste de courses ouverte</p>
+      <div class="screen">
+        <div class="topbar">
+          <div class="brand"><span class="logo">🛒</span> GroceryList</div>
+          <div class="nav">
+            <a class="active" href="#">Listes</a>
+            <a href="#">Produits</a>
+            <a href="#">Rayons</a>
+          </div>
+          <span class="avatar">P</span>
+        </div>
+        <div class="body">
+          <div class="list-hero">
+            <div>
+              <h2>Courses de la semaine</h2>
+              <div class="store">📍 Carrefour · 20 produits</div>
+            </div>
+            <div class="gear">⚙️</div>
+          </div>
+
+          <div class="search">
+            <span class="k">🔍</span>
+            <input placeholder="Rechercher ou ajouter un produit…" value="">
+          </div>
+
+          <div class="aisle">
+            <div class="aisle-name">Fruits &amp; légumes <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><span class="name">Tomates cerises</span><span class="lnk">🔗</span><span class="price">2,40 €</span></div>
+            <div class="prod"><div class="check"></div><span class="name">Bananes</span></div>
+            <div class="prod"><div class="check"></div><span class="name">Salade roquette</span></div>
+          </div>
+
+          <div class="aisle">
+            <div class="aisle-name">Crémerie <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><span class="name">Yaourts nature ×8</span></div>
+            <div class="prod"><div class="check"></div><span class="name">Beurre demi-sel</span><span class="price">2,10 €</span></div>
+          </div>
+
+          <div class="aisle">
+            <div class="aisle-name">Épicerie <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><span class="name">Pâtes penne</span></div>
+          </div>
+
+          <div class="tabs">
+            <button class="active">🛒 Panier (13)</button>
+            <button>💡 Suggestions</button>
+          </div>
+
+          <div class="aisle">
+            <div class="prod done"><div class="check on"></div><span class="name">Lait demi-écrémé ×6</span></div>
+            <div class="prod done"><div class="check on"></div><span class="name">Œufs bio ×12</span><span class="price">3,90 €</span></div>
+            <div class="prod done"><div class="check on"></div><span class="name">Pain de mie complet</span></div>
+          </div>
+
+          <div class="celebrate">
+            <span class="em">🏆</span> ACHIEVEMENT UNLOCKED : Maître des Caddies&nbsp;! <span style="margin-left:auto;font-size:20px">🎊</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    Palette de la direction proposée
+    <div class="swatches">
+      <div class="sw"><i style="background:#10b981"></i>Émeraude</div>
+      <div class="sw"><i style="background:#6366f1"></i>Indigo</div>
+      <div class="sw"><i style="background:#f59e0b"></i>Ambre</div>
+      <div class="sw"><i style="background:#f4f6fb"></i>Fond</div>
+      <div class="sw"><i style="background:#0f172a"></i>Encre</div>
+    </div>
+  </div>
+
+</body>
+</html>

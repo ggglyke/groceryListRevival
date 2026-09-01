@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GroceryList — Maquette vert frais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hunter-green:#386641;
+    --sage-green:#6a994e;
+    --yellow-green:#a7c957;
+    --vanilla-cream:#f2e8cf;
+
+    --ink:#243528;
+    --ink-soft:#4e6350;
+    --ink-faint:#647a6a;   /* foncé pour atteindre WCAG AA (~4.5:1) */
+    --surface:#ffffff;
+    --bg:#fbfdf7;
+    --cream-soft:#faf6ea;
+    --line:#e9ecdf;
+    --line-cream:#ece3c8;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(36,53,40,.04), 0 10px 30px rgba(56,102,65,.10);
+    --shadow-btn:0 8px 22px rgba(106,153,78,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 92% -8%, #eef6e2 0%, transparent 55%),
+      radial-gradient(760px 440px at -6% 2%, #f6f0dd 0%, transparent 52%),
+      var(--bg);
+    padding:40px 20px 64px;min-height:100vh;
+  }
+  svg{display:block}
+  .ic{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Focus clavier visible */
+  a:focus-visible, button:focus-visible, input:focus-visible, .check:focus-visible,
+  .act:focus-visible, .prod:focus-visible, .card:focus-visible, .tabs button:focus-visible{
+    outline:2.5px solid var(--hunter-green);outline-offset:2px;border-radius:8px}
+
+  .intro{max-width:1340px;margin:0 auto 30px}
+  .intro .tag{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+    padding:6px 13px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink-soft);box-shadow:var(--shadow)}
+  .intro .tag .d{width:8px;height:8px;border-radius:50%;background:var(--sage-green)}
+  .intro h1{font-size:27px;font-weight:800;margin:14px 0 6px}
+  .intro p{color:var(--ink-soft);font-size:14.5px}
+
+  .stage{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;align-items:start}
+  .screen-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);margin:0 0 12px 2px}
+  .screen{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;
+    background:linear-gradient(120deg,var(--hunter-green),#437a4e 60%,var(--sage-green));color:#fff}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+  .brand .mark .ic{width:16px;height:16px;stroke:#fff;stroke-width:1.9}
+  .nav{display:flex;gap:2px}
+  .nav a{color:rgba(255,255,255,.82);font-size:13px;font-weight:600;padding:7px 11px;border-radius:9px;text-decoration:none}
+  .nav a.active{background:rgba(255,255,255,.24);color:#fff}
+  .right{display:flex;align-items:center;gap:11px}
+  .status{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+  .status .d{width:6px;height:6px;border-radius:50%;background:var(--yellow-green);box-shadow:0 0 0 3px rgba(167,201,87,.32)}
+  .avatar{width:29px;height:29px;border-radius:50%;background:rgba(255,255,255,.26);display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+
+  .body{padding:24px 22px 28px}
+
+  /* screen 1 */
+  .head-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .head-row h2{font-size:20px;font-weight:800}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,var(--sage-green),var(--hunter-green));color:#fff;border:none;
+    font-family:inherit;font-weight:700;font-size:13px;padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow-btn)}
+  .btn .ic{width:16px;height:16px;stroke:#fff}
+
+  .cards{display:flex;flex-direction:column;gap:11px}
+  .card{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);cursor:pointer;transition:.16s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .card.groc::before{background:var(--sage-green)}
+  .card.simple::before{background:var(--yellow-green)}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#dbe7cb}
+  .card .meta{flex:1;min-width:0;padding-left:6px}
+  .card .meta h3{font-size:15.5px;font-weight:700;margin-bottom:4px}
+  .card .sub{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .badge.groc{background:#e8f1dd;color:var(--hunter-green)}
+  .badge.simple{background:#f0f4e0;color:#6f8a3d}
+  .sep{color:#cdd8bf}
+  .count-chip{background:var(--vanilla-cream);color:var(--hunter-green);font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:11px;white-space:nowrap}
+  .chev{color:var(--ink-faint)}
+
+  /* screen 2 */
+  .list-hero{background:linear-gradient(135deg,#eef6e2,var(--vanilla-cream));border-radius:var(--radius);
+    padding:17px 19px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+  .list-hero h2{font-size:19px;font-weight:800;margin-bottom:4px}
+  .list-hero .store{font-size:12.5px;color:var(--hunter-green);font-weight:600;display:flex;align-items:center;gap:6px}
+  .list-hero .store .ic{width:14px;height:14px}
+  .gear{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer}
+
+  .search{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:20px}
+  .search .ic{width:17px;height:17px;color:var(--sage-green)}
+  .search input{border:none;outline:none;font-size:14px;flex:1;font-family:inherit;color:var(--ink);background:none}
+  .search input::placeholder{color:var(--ink-faint)}
+
+  .aisle{margin-bottom:16px}
+  .aisle-name{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sage-green);
+    display:flex;align-items:center;gap:9px;margin:6px 2px 9px}
+  .aisle-name .line{flex:1;height:1px;background:var(--line)}
+  .prod{display:flex;align-items:flex-start;gap:13px;padding:9px 10px;border-radius:13px;transition:.14s}
+  .prod:hover{background:var(--bg)}
+  .prod:hover .actions{opacity:1}
+  .check{width:23px;height:23px;border-radius:8px;border:2px solid #d3ddc2;flex-shrink:0;cursor:pointer;position:relative;transition:.14s;margin-top:0}
+  .check.on{background:var(--sage-green);border-color:var(--sage-green)}
+  .check.on::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .prod-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .prod .name{font-size:14.5px;font-weight:500;line-height:23px}
+  .prod.done .name{text-decoration:line-through;color:var(--ink-faint)}
+  .meta-line{display:flex;align-items:center;gap:10px;margin-top:2px}
+  .prod .lnk{display:inline-flex;align-items:center;gap:5px;color:var(--sage-green);font-size:12px;font-weight:600;text-decoration:none}
+  .prod .lnk .ic{width:13px;height:13px}
+  .prod .price{font-size:12px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:2px;color:var(--ink-faint);opacity:0;transition:.14s;margin-top:-3px}
+  .act{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+  .act .ic{width:14px;height:14px}
+  .act:hover{background:var(--vanilla-cream);color:var(--hunter-green)}
+  /* Appareils tactiles (pas de survol) : actions toujours visibles */
+  @media (hover: none){ .actions{opacity:1} }
+  /* Pointeur grossier (doigt) : cibles de tap >= ~44px, sans changer le visuel */
+  @media (pointer: coarse){
+    .check::before{content:"";position:absolute;inset:-11px}     /* étend la zone cliquable */
+    .act{width:40px;height:40px}
+    .prod{padding-top:11px;padding-bottom:11px}
+  }
+
+  .tabs{display:flex;gap:6px;background:var(--cream-soft);padding:5px;border-radius:14px;margin:22px 0 14px}
+  .tabs button{flex:1;border:none;background:none;font-family:inherit;font-weight:700;font-size:13px;color:var(--ink-soft);
+    padding:9px;border-radius:10px;cursor:pointer}
+  .tabs button.active{background:#fff;color:var(--hunter-green);box-shadow:var(--shadow)}
+
+  .sugg{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px dashed var(--yellow-green);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;
+    color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.14s}
+  .chip:hover{border-style:solid;border-color:var(--sage-green);color:var(--hunter-green);background:var(--bg)}
+  .chip .ic{width:14px;height:14px;color:var(--sage-green)}
+
+  /* simple list add form */
+  .add-form{margin-bottom:22px}
+  .add-form .lbl{font-size:13px;font-weight:700;color:var(--ink);display:block;margin:0 2px 8px}
+  .field{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;
+    color:var(--ink);background:var(--bg);outline:none}
+  .field::placeholder{color:var(--ink-faint)}
+  .field:focus{border-color:var(--sage-green)}
+  .field-row{display:flex;gap:9px;margin-top:9px}
+  .field-row .field.price{max-width:120px}
+  .add-form .btn{margin-top:11px}
+
+  /* cochés header */
+  .coches-head{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin:22px 2px 8px}
+
+  /* suggestions */
+  .sugg-item{display:flex;flex-direction:column;padding:10px 12px;border-radius:13px;cursor:pointer;transition:.14s}
+  .sugg-item:hover{background:var(--bg)}
+  .sugg-item .name{font-size:14.5px;font-weight:500}
+  .sugg-item .adds{font-size:12px;color:var(--ink-faint);margin-top:2px}
+
+  .foot{max-width:1340px;margin:32px auto 0;color:var(--ink-faint);font-size:12.5px;text-align:center}
+  .swatches{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .sw{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .sw i{width:26px;height:26px;border-radius:8px;box-shadow:var(--shadow);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+  <div class="intro">
+    <span class="tag"><span class="d"></span> Direction moderne colorée · palette vert frais</span>
+    <h1>GroceryList, version vert frais</h1>
+    <p>Trois écrans : mes listes, une liste de courses (par rayons), une liste simple (lien + prix, sans rayons). Palette : hunter-green, sage-green, yellow-green, vanilla-cream.</p>
+  </div>
+
+  <div class="stage">
+
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8 2 2 0 1 1-2.8 2.8 1.6 1.6 0 0 0-2.7 1.1 2 2 0 1 1-4 0 1.6 1.6 0 0 0-2.4-1.1 1.6 1.6 0 0 0-1.8.3 2 2 0 1 1-2.8-2.8 1.6 1.6 0 0 0-1.1-2.7 2 2 0 1 1 0-4 1.6 1.6 0 0 0 1.1-2.4 1.6 1.6 0 0 0-.3-1.8 2 2 0 1 1 2.8-2.8 1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5 2 2 0 1 1 4 0 1.6 1.6 0 0 0 2.7 1.1 2 2 0 1 1 2.8 2.8 1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1 2 2 0 1 1 0 4 1.6 1.6 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    </defs></svg>
+
+    <!-- SCREEN 1 -->
+    <div>
+      <p class="screen-label">Écran 1 · Mes listes</p>
+      <div class="screen">
+        <div class="topbar">
+          <div class="brand"><span class="mark"><svg class="ic"><use href="#i-cart"/></svg></span> GroceryList</div>
+          <div class="nav"><a class="active" href="#">Listes</a><a href="#">Produits</a><a href="#">Rayons</a><a href="#">Magasins</a></div>
+          <div class="right"><span class="status"><span class="d"></span> Serveur OK</span><span class="avatar">P</span></div>
+        </div>
+        <div class="body">
+          <div class="head-row">
+            <h2>Mes listes</h2>
+            <button class="btn"><svg class="ic"><use href="#i-plus"/></svg> Créer une liste</button>
+          </div>
+          <div class="cards">
+
+            <div class="card groc">
+              <div class="meta">
+                <h3>Courses de la semaine</h3>
+                <div class="sub"><span class="badge groc">Courses</span><span class="sep">·</span>Modifiée le 28/07/2026</div>
+              </div>
+              <span class="count-chip">20 produits</span>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+            </div>
+
+            <div class="card simple">
+              <div class="meta">
+                <h3>Choses à faire</h3>
+                <div class="sub"><span class="badge simple">Simple</span><span class="sep">·</span>Modifiée le 28/07/2026</div>
+              </div>
+              <span class="count-chip">5 éléments</span>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+            </div>
+
+            <div class="card groc">
+              <div class="meta">
+                <h3>Apéro samedi</h3>
+                <div class="sub"><span class="badge groc">Courses</span><span class="sep">·</span>Modifiée le 26/07/2026</div>
+              </div>
+              <span class="count-chip">8 produits</span>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+            </div>
+
+            <div class="card simple">
+              <div class="meta">
+                <h3>Idées cadeaux Noël</h3>
+                <div class="sub"><span class="badge simple">Simple</span><span class="sep">·</span>Modifiée le 21/07/2026</div>
+              </div>
+              <span class="count-chip">7 éléments</span>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div>
+      <p class="screen-label">Écran 2 · Liste de courses ouverte</p>
+      <div class="screen">
+        <div class="topbar">
+          <div class="brand"><span class="mark"><svg class="ic"><use href="#i-cart"/></svg></span> GroceryList</div>
+          <div class="nav"><a class="active" href="#">Listes</a><a href="#">Produits</a><a href="#">Rayons</a></div>
+          <div class="right"><span class="avatar">P</span></div>
+        </div>
+        <div class="body">
+          <div class="list-hero">
+            <div>
+              <h2>Courses de la semaine</h2>
+              <div class="store"><svg class="ic"><use href="#i-pin"/></svg> Carrefour · 20 produits</div>
+            </div>
+            <div class="gear"><svg class="ic"><use href="#i-gear"/></svg></div>
+          </div>
+
+          <div class="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input placeholder="ex : Bananes">
+          </div>
+
+          <div class="coches-head" style="margin-top:0">À prendre</div>
+          <div class="aisle">
+            <div class="aisle-name">Fruits &amp; légumes <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Tomates cerises</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Bananes</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Salade roquette</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+          <div class="aisle">
+            <div class="aisle-name">Crémerie <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Yaourts nature ×8</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Beurre demi-sel</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+          <div class="aisle">
+            <div class="aisle-name">Épicerie <span class="line"></span></div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Pâtes penne</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+          <div class="tabs">
+            <button class="active">Panier</button>
+            <button>Suggestions</button>
+          </div>
+
+          <div class="aisle">
+            <div class="prod done"><div class="check on"></div><div class="prod-main"><span class="name">Lait demi-écrémé ×6</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+            <div class="prod done"><div class="check on"></div><div class="prod-main"><span class="name">Œufs bio ×12</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+            <div class="prod done"><div class="check on"></div><div class="prod-main"><span class="name">Pain de mie complet</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3 : LISTE SIMPLE -->
+    <div>
+      <p class="screen-label">Écran 3 · Liste simple</p>
+      <div class="screen">
+        <div class="topbar">
+          <div class="brand"><span class="mark"><svg class="ic"><use href="#i-cart"/></svg></span> GroceryList</div>
+          <div class="nav"><a class="active" href="#">Listes</a><a href="#">Produits</a><a href="#">Rayons</a></div>
+          <div class="right"><span class="avatar">P</span></div>
+        </div>
+        <div class="body">
+          <div class="list-hero">
+            <div>
+              <h2>Idées cadeaux Noël</h2>
+              <div class="store"><span class="badge simple" style="background:#f0f4e0;color:#6f8a3d">Liste simple</span></div>
+            </div>
+            <div class="gear"><svg class="ic"><use href="#i-gear"/></svg></div>
+          </div>
+
+          <div class="add-form">
+            <span class="lbl">Ajouter un élément à la liste :</span>
+            <input class="field" placeholder="ex : Réserver le restaurant">
+            <div class="field-row">
+              <input class="field" placeholder="Lien (optionnel)">
+              <input class="field price" placeholder="Prix €">
+            </div>
+            <button class="btn"><svg class="ic"><use href="#i-plus"/></svg> Ajouter</button>
+          </div>
+
+          <div class="aisle">
+            <div class="prod">
+              <div class="check"></div>
+              <div class="prod-main">
+                <span class="name">Casque audio Bose</span>
+                <div class="meta-line">
+                  <a class="lnk" href="#"><svg class="ic"><use href="#i-link"/></svg> amazon.fr</a>
+                  <span class="price">199,99 €</span>
+                </div>
+              </div>
+              <div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div>
+            </div>
+            <div class="prod">
+              <div class="check"></div>
+              <div class="prod-main">
+                <span class="name">Livre — L'Anomalie</span>
+                <div class="meta-line">
+                  <a class="lnk" href="#"><svg class="ic"><use href="#i-link"/></svg> fnac.com</a>
+                  <span class="price">8,90 €</span>
+                </div>
+              </div>
+              <div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div>
+            </div>
+            <div class="prod"><div class="check"></div><div class="prod-main"><span class="name">Écharpe en laine</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+          <div class="coches-head">Cochés</div>
+          <div class="aisle">
+            <div class="prod done">
+              <div class="check on"></div>
+              <div class="prod-main">
+                <span class="name">Coffret thé bio</span>
+                <div class="meta-line"><span class="price">24,00 €</span></div>
+              </div>
+              <div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div>
+            </div>
+            <div class="prod done"><div class="check on"></div><div class="prod-main"><span class="name">Bougie parfumée</span></div><div class="actions"><span class="act"><svg class="ic"><use href="#i-pen"/></svg></span><span class="act"><svg class="ic"><use href="#i-x"/></svg></span></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    Palette utilisée
+    <div class="swatches">
+      <div class="sw"><i style="background:#386641"></i>hunter-green</div>
+      <div class="sw"><i style="background:#6a994e"></i>sage-green</div>
+      <div class="sw"><i style="background:#a7c957"></i>yellow-green</div>
+      <div class="sw"><i style="background:#f2e8cf"></i>vanilla-cream</div>
+    </div>
+  </div>
+
+</body>
+</html>
