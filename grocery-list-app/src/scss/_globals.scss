@@ -62,3 +62,23 @@ textarea:focus-visible,
     min-height: 44px;
   }
 }
+
+// Mobile : réduire les marges latérales pour gagner de la place.
+// (padding du .container + padding horizontal de la carte .list-container)
+@media (max-width: 575.98px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  // Réduit aussi le gutter interne des colonnes
+  .container .row {
+    --bs-gutter-x: 0.75rem;
+  }
+
+  .list-container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    border-radius: 16px;
+  }
+}
