@@ -17,6 +17,7 @@ export default function ProductItem({
   product,
   isChecked,
   isCustomProduct,
+  isJustAdded = false,
   showLinkPrice = false,
   onToggleCheck,
   onRenameProduct,
@@ -96,7 +97,9 @@ export default function ProductItem({
     <li
       className={`list-group-item py-2 product d-flex justify-content-between align-items-center${
         isChecked ? " checked" : ""
-      }${isAnimating ? " animating-check" : ""}`}
+      }${isAnimating ? " animating-check" : ""}${
+        isJustAdded ? " just-added" : ""
+      }`}
     >
       {isEditing ? (
         <Form

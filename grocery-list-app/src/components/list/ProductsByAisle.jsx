@@ -27,6 +27,7 @@ export default function ProductsByAisle({
   onRenameProduct,
   onRemoveProduct,
   onAddProductToList,
+  recentlyAdded,
   celebrationTextRef,
 }) {
   const hasAisles = list?.hasAisles !== false;
@@ -96,6 +97,7 @@ export default function ProductsByAisle({
                       (cp) => cp._id === product._id
                     ) || false
                   }
+                  isJustAdded={recentlyAdded?.has(product._id) || false}
                   showLinkPrice
                   onToggleCheck={onToggleCheck}
                   onRenameProduct={onRenameProduct}
@@ -178,6 +180,7 @@ export default function ProductsByAisle({
                         (cp) => cp._id === product._id
                       ) || false
                     }
+                    isJustAdded={recentlyAdded?.has(product._id) || false}
                     onToggleCheck={onToggleCheck}
                     onRenameProduct={onRenameProduct}
                     onRemoveProduct={onRemoveProduct}

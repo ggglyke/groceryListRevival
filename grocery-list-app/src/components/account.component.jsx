@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import UserDataService from "../services/user.service";
@@ -164,7 +164,6 @@ export default function Account() {
         </div>
       </div>
 
-      <ToastContainer />
     </div>
   );
 }

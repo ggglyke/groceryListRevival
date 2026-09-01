@@ -3,7 +3,7 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { useAuth } from "../context/AuthContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import UserDataService from "../services/user.service";
 import PasswordInput from "./reusable/PasswordInput";
 import "../scss/login-register.scss";
@@ -164,7 +164,6 @@ export default function Login() {
           </div>
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }

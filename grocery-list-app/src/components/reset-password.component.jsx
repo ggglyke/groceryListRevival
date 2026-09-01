@@ -2,7 +2,7 @@ import React, { useState, useMemo } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import UserDataService from "../services/user.service";
 import PasswordInput from "./reusable/PasswordInput";
 import PasswordRules from "./reusable/PasswordRules";
@@ -124,7 +124,6 @@ export default function ResetPassword() {
           </div>
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }

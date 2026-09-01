@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Table from "react-bootstrap/Table";
 import Button from "react-bootstrap/Button";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import AdminDataService from "../services/admin.service";
 import AlertModal from "./ui/AlertModal";
 import PageLayout from "./layout/PageLayout";
@@ -117,7 +117,6 @@ export default function Admin() {
         onConfirm={handleDeleteUser}
       />
 
-      <ToastContainer />
     </PageLayout>
   );
 }

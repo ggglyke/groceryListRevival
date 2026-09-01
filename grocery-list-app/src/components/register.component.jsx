@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { Link, useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import { useAuth } from "../context/AuthContext";
 import UserDataService from "../services/user.service";
 import PasswordInput from "./reusable/PasswordInput";
@@ -153,7 +153,6 @@ export default function Register() {
           )}
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }

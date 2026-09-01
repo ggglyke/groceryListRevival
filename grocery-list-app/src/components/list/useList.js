@@ -6,6 +6,10 @@ import ProductDataService from "../../services/product.service";
 import AisleDataService from "../../services/aisle.service";
 import MagasinDataService from "../../services/magasin.service";
 
+// Durée du surlignage d'un produit fraîchement ajouté (doit rester alignée
+// sur l'animation `just-added` de _list-view.scss)
+const HIGHLIGHT_DURATION = 1400;
+
 // Ne conserver que les noms personnalisés des produits encore dans la liste
 const pruneCustomNames = (products = [], customNames = {}) => {
   const ids = new Set(
@@ -35,6 +39,37 @@ export default function useList({ listId, userId }) {
   useEffect(() => {
     listRef.current = list;
   }, [list]);
+
+  // Produits ajoutés à l'instant : surlignés brièvement, ce qui remplace
+  // la notification d'ajout (l'effet est déjà visible dans la liste)
+  const [recentlyAdded, setRecentlyAdded] = useState(() => new Set());
+  const highlightTimers = useRef(new Map());
+
+  const markRecentlyAdded = useCallback((productId) => {
+    const timers = highlightTimers.current;
+    clearTimeout(timers.get(productId));
+    setRecentlyAdded((prev) => new Set(prev).add(productId));
+    timers.set(
+      productId,
+      setTimeout(() => {
+        timers.delete(productId);
+        setRecentlyAdded((prev) => {
+          const next = new Set(prev);
+          next.delete(productId);
+          return next;
+        });
+      }, HIGHLIGHT_DURATION)
+    );
+  }, []);
+
+  // Nettoyer les minuteurs de surlignage au démontage
+  useEffect(() => {
+    const timers = highlightTimers.current;
+    return () => {
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
+    };
+  }, []);
 
   // Helper function to prepare list data for backend (strip populated objects)
   const prepareListForBackend = useCallback((listData) => {
@@ -458,21 +493,25 @@ export default function useList({ listId, userId }) {
   // Add product to list
   const addProductToList = useCallback(
     async (productId) => {
-      if (!list) return;
+      // Use listRef.current to always get the most recent state (handles rapid clicks)
+      const currentList = listRef.current;
+      if (!currentList) return;
 
       try {
         // Check if product already in list
-        const alreadyInList = list.products.some((p) => p._id === productId);
+        const alreadyInList = currentList.products.some(
+          (p) => p._id === productId
+        );
 
         if (alreadyInList) {
           // Check if product is checked
-          const isChecked = list.checkedProducts.includes(productId);
+          const isChecked = currentList.checkedProducts.includes(productId);
 
           if (isChecked) {
             // Uncheck the product
             const updatedList = {
-              ...list,
-              checkedProducts: list.checkedProducts.filter(
+              ...currentList,
+              checkedProducts: currentList.checkedProducts.filter(
                 (id) => id !== productId
               ),
             };
@@ -513,12 +552,14 @@ export default function useList({ listId, userId }) {
 
         // Optimistic update
         const updatedList = {
-          ...list,
-          products: [...list.products, productToAdd],
+          ...currentList,
+          products: [...currentList.products, productToAdd],
         };
 
         setList(updatedList);
         setProductsToDisplay((prev) => [...prev, productToAdd]);
+        // Surlignage bref de la ligne ajoutée, à la place d'une notification
+        markRecentlyAdded(productId);
 
         // Backend update
         await ListDataService.update(listId, prepareListForBackend(updatedList));
@@ -536,10 +577,6 @@ export default function useList({ listId, userId }) {
 
         // Refetch to update rayonList with proper ordering
         await refetchList();
-
-        toast.success("Produit ajouté à la liste", {
-          position: "top-right",
-        });
       } catch (e) {
         console.error("Error adding product:", e);
         toast.error("Erreur lors de l'ajout du produit", {
@@ -549,7 +586,14 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, userId, dbProducts, refetchList, prepareListForBackend]
+    [
+      listId,
+      userId,
+      dbProducts,
+      refetchList,
+      prepareListForBackend,
+      markRecentlyAdded,
+    ]
   );
 
   // Add custom product to list (with option to also add to database)
@@ -632,11 +676,8 @@ export default function useList({ listId, userId }) {
           );
 
           // Refetch to update rayonList with proper ordering
+          // (pas de notification : le produit apparaît directement dans la liste)
           await refetchList();
-
-          toast.success("Produit personnalisé ajouté", {
-            position: "top-right",
-          });
         }
       } catch (e) {
         console.error("Error adding custom product:", e);
@@ -893,6 +934,7 @@ export default function useList({ listId, userId }) {
     isLoading,
     error,
     listDeleted,
+    recentlyAdded,
 
     // Product Actions
     toggleCheck,

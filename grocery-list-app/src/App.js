@@ -90,7 +90,7 @@ export default function App() {
         </Route>
       </Routes>
 
-      <ToastContainer />
+      <ToastContainer limit={3} autoClose={2500} />
     </>
   );
 }

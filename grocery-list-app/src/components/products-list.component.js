@@ -3,7 +3,7 @@ import ProductDataService from "../services/product.service";
 import AisleDataService from "../services/aisle.service";
 import { FaSortUp, FaSort, FaSortDown } from "react-icons/fa";
 import { BsExclamationTriangle } from "react-icons/bs";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 
 import Form from "react-bootstrap/Form";
 import Dropdown from "react-bootstrap/Dropdown";
@@ -685,7 +685,6 @@ export default class ProductsList extends Component {
           )}
         </div>
 
-        <ToastContainer />
       </>
     );
   }

@@ -230,6 +230,12 @@
     .check-area:hover .tick::after { color: #fff !important; }
   }
 
+  // Produit fraîchement ajouté : bref surlignage à la place d'une notification
+  // (durée alignée sur HIGHLIGHT_DURATION dans useList.js)
+  &.just-added {
+    animation: product-just-added 1.4s ease-out;
+  }
+
   // Actions crayon / croix : au survol sur desktop
   .icon-container {
     opacity: 0 !important;
@@ -239,6 +245,19 @@
 
   &:hover .icon-container {
     opacity: .75 !important;
+  }
+}
+
+@keyframes product-just-added {
+  0%   { background-color: #e4efd8; }
+  60%  { background-color: #e4efd8; }
+  100% { background-color: transparent; }
+}
+
+// Pas d'animation si l'utilisateur préfère les mouvements réduits
+@media (prefers-reduced-motion: reduce) {
+  .list-group .list-group-item.product.just-added {
+    animation: none;
   }
 }
 

@@ -20,6 +20,7 @@ export default function List({ userId }) {
     isLoading,
     error,
     listDeleted,
+    recentlyAdded,
     toggleCheck,
     removeProductFromList,
     renameProduct,
@@ -168,6 +169,7 @@ export default function List({ userId }) {
         onRenameProduct={renameProduct}
         onRemoveProduct={removeProductFromList}
         onAddProductToList={addProductToList}
+        recentlyAdded={recentlyAdded}
         celebrationTextRef={celebrationTextRef}
       />
 

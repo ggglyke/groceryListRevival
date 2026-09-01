@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import UserDataService from "../services/user.service";
 import "../scss/login-register.scss";
 
@@ -79,7 +79,6 @@ export default function ForgotPassword() {
           )}
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }
