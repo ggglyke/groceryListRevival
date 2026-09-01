@@ -94,7 +94,19 @@ exports.update = async (req, res) => {
         .status(403)
         .send({ message: "Unauthorized to update this list" });
     }
-    const updatedList = await List.findByIdAndUpdate(id, req.body, {
+    // Drop custom names of products that are no longer in the list
+    const payload = { ...req.body };
+    if (payload.products && payload.productCustomNames) {
+      const ids = new Set(
+        payload.products.map((p) => String((p && p._id) || p))
+      );
+      payload.productCustomNames = Object.fromEntries(
+        Object.entries(payload.productCustomNames).filter(([key]) =>
+          ids.has(key)
+        )
+      );
+    }
+    const updatedList = await List.findByIdAndUpdate(id, payload, {
       useFindAndModify: false,
       new: true,
     });

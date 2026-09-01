@@ -6,6 +6,16 @@ import ProductDataService from "../../services/product.service";
 import AisleDataService from "../../services/aisle.service";
 import MagasinDataService from "../../services/magasin.service";
 
+// Ne conserver que les noms personnalisés des produits encore dans la liste
+const pruneCustomNames = (products = [], customNames = {}) => {
+  const ids = new Set(
+    (products || []).map((p) => (typeof p === "string" ? p : p._id))
+  );
+  return Object.fromEntries(
+    Object.entries(customNames || {}).filter(([id]) => ids.has(id))
+  );
+};
+
 export default function useList({ listId, userId }) {
   // States
   const [list, setList] = useState(null);
@@ -56,8 +66,12 @@ export default function useList({ listId, userId }) {
         }
         return customProduct;
       }),
-      // Include productCustomNames (Map of productId -> customName)
-      productCustomNames: listData.productCustomNames || {},
+      // Include productCustomNames (Map of productId -> customName),
+      // en écartant les entrées des produits qui ne sont plus dans la liste
+      productCustomNames: pruneCustomNames(
+        listData.products,
+        listData.productCustomNames
+      ),
       checkedProducts: listData.checkedProducts || [],
       hasAisles: listData.hasAisles,
     };
@@ -642,15 +656,21 @@ export default function useList({ listId, userId }) {
 
     try {
       // Calculate updated list BEFORE setState (avoid race condition)
+      const remainingProducts = list.products.filter(
+        (p) => !list.checkedProducts.includes(p._id)
+      );
       const updatedList = {
         ...list,
-        products: list.products.filter(
-          (p) => !list.checkedProducts.includes(p._id)
-        ),
+        products: remainingProducts,
         customProducts: list.customProducts.filter(
           (p) => !list.checkedProducts.includes(p._id)
         ),
         checkedProducts: [],
+        // Oublier les noms personnalisés des produits supprimés
+        productCustomNames: pruneCustomNames(
+          remainingProducts,
+          list.productCustomNames
+        ),
       };
 
       // Optimistic update
@@ -658,7 +678,11 @@ export default function useList({ listId, userId }) {
       setProductsToDisplay(updatedList.products);
 
       // Backend update
-      await ListDataService.update(listId, updatedList, userId);
+      await ListDataService.update(
+        listId,
+        prepareListForBackend(updatedList),
+        userId
+      );
 
       // Refetch to update rayonList
       await refetchList();
@@ -687,6 +711,8 @@ export default function useList({ listId, userId }) {
         products: [],
         checkedProducts: [],
         customProducts: [],
+        // Oublier les noms personnalisés des produits supprimés
+        productCustomNames: {},
       };
 
       // Optimistic update
