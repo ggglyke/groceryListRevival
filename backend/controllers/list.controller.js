@@ -94,8 +94,29 @@ exports.update = async (req, res) => {
         .status(403)
         .send({ message: "Unauthorized to update this list" });
     }
+    // Contrôle de concurrence optimiste : le client doit annoncer la version
+    // qu'il a chargée. Sans cela, une page restée ouverte sur un autre appareil
+    // peut réécrire la liste entière depuis un état périmé et effacer ce qui a
+    // été ajouté entre-temps.
+    const { expectedVersion, ...payload } = req.body;
+
+    if (expectedVersion === undefined || expectedVersion === null) {
+      return res.status(428).send({
+        code: "VERSION_REQUIRED",
+        message:
+          "Version de la liste absente de la requête : rechargez l'application.",
+        currentVersion: list.__v,
+      });
+    }
+
+    // Champs que le client n'a pas à réécrire
+    delete payload._id;
+    delete payload.__v;
+    delete payload.user;
+    delete payload.createdAt;
+    delete payload.updatedAt;
+
     // Drop custom names of products that are no longer in the list
-    const payload = { ...req.body };
     if (payload.products && payload.productCustomNames) {
       const ids = new Set(
         payload.products.map((p) => String((p && p._id) || p))
@@ -106,10 +127,24 @@ exports.update = async (req, res) => {
         )
       );
     }
-    const updatedList = await List.findByIdAndUpdate(id, payload, {
-      useFindAndModify: false,
-      new: true,
-    });
+
+    // N'écrit que si la version n'a pas bougé depuis la lecture du client
+    const updatedList = await List.findOneAndUpdate(
+      { _id: id, __v: Number(expectedVersion) },
+      { $set: payload, $inc: { __v: 1 } },
+      { useFindAndModify: false, new: true }
+    );
+
+    if (!updatedList) {
+      // La liste existe (vérifié plus haut) : c'est donc la version qui diffère
+      const current = await List.findById(id).select("__v");
+      return res.status(409).send({
+        code: "VERSION_CONFLICT",
+        message:
+          "Cette liste a été modifiée ailleurs depuis son chargement. Rechargez-la avant de réessayer.",
+        currentVersion: current ? current.__v : null,
+      });
+    }
     return res.send(updatedList);
   } catch (err) {
     console.error(err);

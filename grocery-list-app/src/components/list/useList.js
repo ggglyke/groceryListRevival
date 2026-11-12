@@ -35,6 +35,14 @@ export default function useList({ listId, userId }) {
   // Ref to always have the most recent list state (for handling rapid clicks)
   const listRef = useRef(list);
 
+  // Version de la liste telle que le serveur l'a renvoyée en dernier.
+  // Chaque écriture l'annonce ; le serveur refuse celles qui partent d'un état
+  // périmé, pour qu'un appareil resté ouvert ne puisse plus écraser la liste.
+  const versionRef = useRef(null);
+  // Les écritures partent une par une : chacune doit connaître la version
+  // renvoyée par la précédente, sinon elle entrerait en conflit avec elle-même.
+  const saveChain = useRef(Promise.resolve());
+
   // Update listRef whenever list changes
   useEffect(() => {
     listRef.current = list;
@@ -129,6 +137,9 @@ export default function useList({ listId, userId }) {
       }
 
       setList(listData);
+      // Version connue du serveur : toute écriture devra l'annoncer
+      versionRef.current =
+        typeof listData.__v === "number" ? listData.__v : null;
       return listData;
     } catch (e) {
       console.error("Error fetching list:", e);
@@ -314,6 +325,58 @@ export default function useList({ listId, userId }) {
     }
   }, [fetchList, magasins, aisles, orderProducts]);
 
+  // Enregistre la liste en annonçant la version chargée.
+  // Renvoie true si l'écriture est passée, false si le serveur l'a refusée
+  // parce que la liste avait changé ailleurs (la liste est alors rechargée).
+  // Les autres erreurs sont relancées : les appelants les traitent déjà.
+  const saveList = useCallback(
+    (updatedList) => {
+      const run = async () => {
+        try {
+          const response = await ListDataService.update(listId, {
+            ...prepareListForBackend(updatedList),
+            expectedVersion: versionRef.current,
+          });
+          if (typeof response.data?.__v === "number") {
+            versionRef.current = response.data.__v;
+          }
+          return true;
+        } catch (e) {
+          const status = e.response?.status;
+
+          if (status === 409) {
+            toast.warning(
+              "Cette liste a été modifiée sur un autre appareil. Elle vient d'être rechargée : vérifiez-la avant de refaire votre action.",
+              { position: "top-right", autoClose: 10000 }
+            );
+            await refetchList();
+            return false;
+          }
+
+          if (status === 428) {
+            toast.error(
+              "Cette page n'est plus à jour. Rechargez l'application avant de modifier la liste.",
+              { position: "top-right", autoClose: false }
+            );
+            return false;
+          }
+
+          throw e;
+        }
+      };
+
+      // On enchaîne sur l'écriture précédente, qu'elle ait réussi ou non
+      const result = saveChain.current.then(run, run);
+      // La chaîne elle-même ne doit jamais rester en échec
+      saveChain.current = result.then(
+        () => undefined,
+        () => undefined
+      );
+      return result;
+    },
+    [listId, prepareListForBackend, refetchList]
+  );
+
   useEffect(() => {
     fetchAllData();
   }, [fetchAllData]);
@@ -348,10 +411,8 @@ export default function useList({ listId, userId }) {
         setList(updatedList);
 
         // Backend update
-        await ListDataService.update(
-          listId,
-          prepareListForBackend(updatedList)
-        );
+        const saved = await saveList(updatedList);
+        if (!saved) return;
       } catch (e) {
         console.error("Error toggling product:", e);
         toast.error("Erreur lors de la mise à jour du produit", {
@@ -361,7 +422,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [listId, refetchList, prepareListForBackend]
+    [listId, refetchList, saveList]
   );
 
   // Remove product from list
@@ -412,7 +473,8 @@ export default function useList({ listId, userId }) {
         }
 
         // Backend update
-        await ListDataService.update(listId, prepareListForBackend(updatedList));
+        const saved = await saveList(updatedList);
+        if (!saved) return;
 
         toast.success("Produit retiré de la liste", {
           position: "top-right",
@@ -426,7 +488,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, userId, refetchList, prepareListForBackend, magasins, aisles, orderProducts, productsToDisplay]
+    [list, listId, userId, refetchList, saveList, magasins, aisles, orderProducts, productsToDisplay]
   );
 
   // Rename product (add customName), and for custom products optionally update link/price
@@ -467,10 +529,8 @@ export default function useList({ listId, userId }) {
         });
 
         // Backend update
-        await ListDataService.update(
-          listId,
-          prepareListForBackend(updatedList)
-        );
+        const saved = await saveList(updatedList);
+        if (!saved) return;
 
         // Refetch to update display
         await refetchList();
@@ -487,7 +547,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, userId, refetchList, prepareListForBackend]
+    [list, listId, userId, refetchList, saveList]
   );
 
   // Add product to list
@@ -519,11 +579,8 @@ export default function useList({ listId, userId }) {
             setList(updatedList);
 
             // Backend update
-            await ListDataService.update(
-              listId,
-              prepareListForBackend(updatedList),
-              userId
-            );
+            const saved = await saveList(updatedList);
+            if (!saved) return;
 
             // Refetch to update display
             await refetchList();
@@ -562,7 +619,8 @@ export default function useList({ listId, userId }) {
         markRecentlyAdded(productId);
 
         // Backend update
-        await ListDataService.update(listId, prepareListForBackend(updatedList));
+        const saved = await saveList(updatedList);
+        if (!saved) return;
 
         // Increment times_added counter for this product
         try {
@@ -591,7 +649,7 @@ export default function useList({ listId, userId }) {
       userId,
       dbProducts,
       refetchList,
-      prepareListForBackend,
+      saveList,
       markRecentlyAdded,
     ]
   );
@@ -622,11 +680,8 @@ export default function useList({ listId, userId }) {
           setList(updatedList);
 
           // Backend update
-          await ListDataService.update(
-            listId,
-            prepareListForBackend(updatedList),
-            userId
-          );
+          const saved = await saveList(updatedList);
+          if (!saved) return;
 
           // Update product counter (non-critical, don't fail if it errors)
           try {
@@ -669,11 +724,8 @@ export default function useList({ listId, userId }) {
           setList(updatedList);
 
           // Backend update
-          await ListDataService.update(
-            listId,
-            prepareListForBackend(updatedList),
-            userId
-          );
+          const saved = await saveList(updatedList);
+          if (!saved) return;
 
           // Refetch to update rayonList with proper ordering
           // (pas de notification : le produit apparaît directement dans la liste)
@@ -688,7 +740,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, userId, refetchList, prepareListForBackend, fetchDbProducts]
+    [list, listId, userId, refetchList, saveList, fetchDbProducts]
   );
 
   // Delete all checked products
@@ -719,11 +771,8 @@ export default function useList({ listId, userId }) {
       setProductsToDisplay(updatedList.products);
 
       // Backend update
-      await ListDataService.update(
-        listId,
-        prepareListForBackend(updatedList),
-        userId
-      );
+      const saved = await saveList(updatedList);
+      if (!saved) return;
 
       // Refetch to update rayonList
       await refetchList();
@@ -739,7 +788,7 @@ export default function useList({ listId, userId }) {
       // Revert on error
       await refetchList();
     }
-  }, [list, listId, userId, refetchList, prepareListForBackend]);
+  }, [list, listId, userId, refetchList, saveList]);
 
   // Delete all products (clear list)
   const deleteAllProducts = useCallback(async () => {
@@ -762,11 +811,8 @@ export default function useList({ listId, userId }) {
       setRayonList([]);
 
       // Backend update
-      await ListDataService.update(
-        listId,
-        prepareListForBackend(updatedList),
-        userId
-      );
+      const saved = await saveList(updatedList);
+      if (!saved) return;
 
       toast.success("Liste vidée", {
         position: "top-right",
@@ -779,7 +825,7 @@ export default function useList({ listId, userId }) {
       // Revert on error
       await refetchList();
     }
-  }, [list, listId, userId, refetchList, prepareListForBackend]);
+  }, [list, listId, userId, refetchList, saveList]);
 
   // ==================== LIST ACTIONS ====================
 
@@ -799,10 +845,8 @@ export default function useList({ listId, userId }) {
         setList(updatedList);
 
         // Backend update
-        await ListDataService.update(
-          listId,
-          prepareListForBackend(updatedList)
-        );
+        const saved = await saveList(updatedList);
+        if (!saved) return { success: false };
 
         toast.success("Titre mis à jour", {
           position: "top-right",
@@ -819,7 +863,7 @@ export default function useList({ listId, userId }) {
         return { success: false };
       }
     },
-    [list, listId, userId, refetchList, prepareListForBackend]
+    [list, listId, userId, refetchList, saveList]
   );
 
   // Change list magasin
@@ -838,10 +882,8 @@ export default function useList({ listId, userId }) {
         setList(updatedList);
 
         // Backend update
-        await ListDataService.update(
-          listId,
-          prepareListForBackend(updatedList)
-        );
+        const saved = await saveList(updatedList);
+        if (!saved) return;
 
         // Refetch to update product ordering based on new magasin
         await refetchList();
@@ -858,7 +900,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, refetchList, prepareListForBackend]
+    [list, listId, refetchList, saveList]
   );
 
   // Change list type (hasAisles: true = liste avancée/BDD, false = liste libre)
@@ -884,10 +926,8 @@ export default function useList({ listId, userId }) {
         setList(updatedList);
 
         // Backend update
-        await ListDataService.update(
-          listId,
-          prepareListForBackend(updatedList)
-        );
+        const saved = await saveList(updatedList);
+        if (!saved) return;
 
         // Refetch pour recalculer rayonList avec le magasin éventuellement assigné
         await refetchList();
@@ -904,7 +944,7 @@ export default function useList({ listId, userId }) {
         await refetchList();
       }
     },
-    [list, listId, magasins, refetchList, prepareListForBackend]
+    [list, listId, magasins, refetchList, saveList]
   );
 
   // Delete list
