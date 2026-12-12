@@ -50,7 +50,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          # L'hébergement mutualisé OVH n'accepte pas FTPS (500 "security scheme not implemented")
+          protocol: ftp
           local-dir: grocery-list-app/build/
           server-dir: ${{ vars.FTP_SERVER_DIR }}
 
