@@ -55,10 +55,18 @@ jobs:
           local-dir: grocery-list-app/build/
           server-dir: ${{ vars.FTP_SERVER_DIR }}
 
+      # Vérifie que le site sert bien le bundle qui vient d'être construit
+      # (un envoi dans le mauvais dossier laisserait l'ancienne version en ligne)
       - name: Health check
-        working-directory: .
         run: |
           sleep 5
+          expected=$(node -p "require('./build/asset-manifest.json').files['main.js']")
+          echo "Bundle attendu : $expected"
           # OVH répond 403 à l'user-agent par défaut de curl : on se présente comme un navigateur
-          curl -fsS -o /dev/null -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" \
-            https://www.guillaumejarry.com/groceryListRevival/ --max-time 15 --retry 3 --retry-delay 5
+          curl -fsS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" \
+            "https://www.guillaumejarry.com/groceryListRevival/?nocache=$GITHUB_RUN_ID" \
+            --max-time 15 --retry 3 --retry-delay 5 -o served.html
+          if ! grep -q "$expected" served.html; then
+            echo "::error::Le site ne sert pas le nouveau bundle. Vérifiez la variable FTP_SERVER_DIR."
+            exit 1
+          fi
