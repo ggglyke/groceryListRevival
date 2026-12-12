@@ -110,6 +110,7 @@ require("./routes/list.routes")(app);
 require("./routes/magasin.routes")(app);
 require("./routes/user.routes")(app);
 require("./routes/admin.routes")(app);
+require("./routes/linkPreview.routes")(app);
 
 // set port, listen for requests
 const PORT = process.env.PORT || 8080;

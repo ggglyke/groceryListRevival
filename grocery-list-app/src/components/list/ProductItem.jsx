@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Form } from "react-bootstrap";
+import { Form, Spinner } from "react-bootstrap";
 import { FaCheck, FaLink } from "react-icons/fa";
 import { FiEdit3, FiX } from "react-icons/fi";
+import useLinkPreview, { fillIfEmpty } from "../../hooks/useLinkPreview";
 
 // Extrait le domaine (sans "www.") d'une URL pour l'affichage
 const formatLink = (url) => {
@@ -29,9 +30,16 @@ export default function ProductItem({
   const [editPrice, setEditPrice] = useState("");
   const [isAnimating, setIsAnimating] = useState(false);
 
+  // Pré-remplit nom et prix (s'ils sont vides) quand un nouveau lien est saisi
+  const { loading: linkPreviewLoading, markAsFetched } = useLinkPreview(
+    isEditing && showLinkPrice ? editLink : "",
+    fillIfEmpty(setEditValue, setEditPrice)
+  );
+
   const handleEdit = () => {
     // Get the current display name (customName or title)
     const currentName = product.customName || product.title;
+    markAsFetched(product.link);
     setEditValue(currentName);
     setEditLink(product.link || "");
     setEditPrice(product.price ?? "");
@@ -119,14 +127,28 @@ export default function ProductItem({
             </Form.Group>
             {showLinkPrice && (
               <div className="d-flex gap-2">
-                <Form.Group className="flex-fill" controlId="changeProductLink">
+                <Form.Group
+                  className="flex-fill position-relative"
+                  controlId="changeProductLink"
+                >
                   <Form.Control
                     type="url"
                     value={editLink}
                     onChange={(e) => setEditLink(e.target.value)}
                     onClick={(e) => e.stopPropagation()}
                     placeholder="Lien (optionnel)"
+                    style={linkPreviewLoading ? { paddingRight: "2.25rem" } : undefined}
                   />
+                  {linkPreviewLoading && (
+                    <Spinner
+                      animation="border"
+                      size="sm"
+                      role="status"
+                      aria-label="Recherche du nom et du prix"
+                      className="text-muted position-absolute"
+                      style={{ right: "0.75rem", top: "50%", marginTop: "-0.5rem" }}
+                    />
+                  )}
                 </Form.Group>
                 <Form.Group
                   controlId="changeProductPrice"

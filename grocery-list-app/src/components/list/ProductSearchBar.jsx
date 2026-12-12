@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Modal, Form, Button } from "react-bootstrap";
+import { Modal, Form, Button, Spinner } from "react-bootstrap";
 import SearchBar from "../reusable/searchbar.component";
+import useLinkPreview, { fillIfEmpty } from "../../hooks/useLinkPreview";
 
 export default function ProductSearchBar({
   dbProducts,
@@ -20,6 +21,12 @@ export default function ProductSearchBar({
   const [alsoAddToDatabase, setAlsoAddToDatabase] = useState(false);
   const [newItemLink, setNewItemLink] = useState("");
   const [newItemPrice, setNewItemPrice] = useState("");
+
+  // Pré-remplit nom et prix depuis la page du lien (listes sans rayons)
+  const { loading: linkPreviewLoading, markAsFetched } = useLinkPreview(
+    hasAisles ? "" : newItemLink,
+    fillIfEmpty(setNewProductName, setNewItemPrice)
+  );
 
   // Trier les rayons par ordre alphab�tique
   const sortedAisles = [...aisles].sort((a, b) =>
@@ -40,6 +47,7 @@ export default function ProductSearchBar({
     setNewProductName("");
     setNewItemLink("");
     setNewItemPrice("");
+    markAsFetched(null); // le même lien pourra être réutilisé pour un autre élément
   };
 
   const handleClickResult = (e) => {
@@ -105,13 +113,24 @@ export default function ProductSearchBar({
             />
           </Form.Group>
           <div className="d-flex gap-2 mb-2">
-            <Form.Group controlId="freeItemLink" className="flex-fill">
+            <Form.Group controlId="freeItemLink" className="flex-fill position-relative">
               <Form.Control
                 type="url"
                 placeholder="Lien (optionnel)"
                 value={newItemLink}
                 onChange={(e) => setNewItemLink(e.target.value)}
+                style={linkPreviewLoading ? { paddingRight: "2.25rem" } : undefined}
               />
+              {linkPreviewLoading && (
+                <Spinner
+                  animation="border"
+                  size="sm"
+                  role="status"
+                  aria-label="Recherche du nom et du prix"
+                  className="text-muted position-absolute"
+                  style={{ right: "0.75rem", top: "50%", marginTop: "-0.5rem" }}
+                />
+              )}
             </Form.Group>
             <Form.Group controlId="freeItemPrice" style={{ maxWidth: "140px" }}>
               <Form.Control
