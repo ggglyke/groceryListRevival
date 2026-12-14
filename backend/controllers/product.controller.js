@@ -83,8 +83,7 @@ exports.update = async (req, res) => {
         .send({ message: "Unauthorized to update this product" });
     }
     const updatedProduct = await Product.findByIdAndUpdate(id, req.body, {
-      useFindAndModify: false,
-      new: true,
+      returnDocument: "after",
     });
     return res.send(updatedProduct);
   } catch (err) {

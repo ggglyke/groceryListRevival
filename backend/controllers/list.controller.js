@@ -132,7 +132,7 @@ exports.update = async (req, res) => {
     const updatedList = await List.findOneAndUpdate(
       { _id: id, __v: Number(expectedVersion) },
       { $set: payload, $inc: { __v: 1 } },
-      { useFindAndModify: false, new: true }
+      { returnDocument: "after" }
     );
 
     if (!updatedList) {

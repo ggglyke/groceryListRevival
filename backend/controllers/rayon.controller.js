@@ -112,8 +112,7 @@ exports.update = async (req, res) => {
     }
 
     const updatedRayon = await Rayon.findByIdAndUpdate(id, req.body, {
-      useFindAndModify: false,
-      new: true,
+      returnDocument: "after",
     });
 
     res.send(updatedRayon);

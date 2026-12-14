@@ -111,8 +111,7 @@ exports.update = async (req, res) => {
     }
 
     const updatedMagasin = await Magasin.findByIdAndUpdate(id, req.body, {
-      useFindAndModify: false,
-      new: true,
+      returnDocument: "after",
     });
 
     return res.send(updatedMagasin);
