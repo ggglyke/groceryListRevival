@@ -1,4 +1,4 @@
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 
 // Limiter général pour toutes les requêtes
 const generalLimiter = rateLimit({

@@ -1,4 +1,4 @@
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 const { requireAuth } = require("../middlewares/auth.middleware.js");
 
 // 20 aperçus par minute et par utilisateur
